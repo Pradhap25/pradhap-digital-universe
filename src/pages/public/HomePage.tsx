@@ -5,7 +5,6 @@ import { PageShell } from '@/components/layout/PageShell';
 import { UniverseNav } from '@/components/layout/UniverseNav';
 import { VisitorCounter } from '@/components/ui/VisitorCounter';
 import { AboutIdentitySection } from '@/features/public/AboutIdentitySection';
-import { AreaOfInterestsSection } from '@/features/public/AreaOfInterestsSection';
 import { CertificationsSection } from '@/features/public/CertificationsSection';
 import { ContactPortalSection } from '@/features/public/ContactPortalSection';
 import { EducationSection } from '@/features/public/EducationSection';
@@ -20,7 +19,6 @@ import { UniverseBackdrop } from '@/features/three/UniverseBackdrop';
 import { useActiveSection } from '@/hooks/useActiveSection';
 import { usePortfolioData } from '@/hooks/usePortfolioData';
 import type {
-  InterestCategoryKey,
   PortfolioSectionId,
   SkillCategory,
 } from '@/types/portfolio';
@@ -32,7 +30,6 @@ const SECTION_IDS: readonly PortfolioSectionId[] = [
   'experience',
   'projects',
   'skills',
-  'interests',
   'achievements',
   'certifications',
   'research',
@@ -44,8 +41,6 @@ export function HomePage() {
   const activeSection = useActiveSection(SECTION_IDS);
   const { scrollYProgress } = useScroll();
 
-  const [activeInterestCategory, setActiveInterestCategory] =
-    useState<InterestCategoryKey>('generative-ai');
   const [activeCompany, setActiveCompany] = useState<ExperienceCompanyKey>('livanova');
   const [activeSkillCategory, setActiveSkillCategory] = useState<'All' | SkillCategory>('All');
   const [activeSkillId, setActiveSkillId] = useState<string | null>(data.skills[0]?.id ?? null);
@@ -64,7 +59,6 @@ export function HomePage() {
   const visualState = useMemo<UniverseVisualState>(
     () => ({
       activeSection,
-      activeInterestCategory,
       activeCompany,
       activeSkillCategory,
       activeSkillId,
@@ -73,7 +67,6 @@ export function HomePage() {
     }),
     [
       activeSection,
-      activeInterestCategory,
       activeCompany,
       activeSkillCategory,
       activeSkillId,
@@ -127,11 +120,6 @@ export function HomePage() {
           setActiveSkillCategory(category);
           setActiveSkillId(skillId);
         }}
-      />
-      <AreaOfInterestsSection
-        interests={data.interests}
-        activeCategory={activeInterestCategory}
-        onCategoryChange={setActiveInterestCategory}
       />
       <ExcellenceHallSection
         achievements={data.achievements}

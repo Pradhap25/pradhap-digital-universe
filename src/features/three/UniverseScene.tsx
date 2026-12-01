@@ -12,7 +12,6 @@ import {
   ResearchGroup,
   SkillsGroup,
 } from './scenes/SectionSceneGroups';
-import { InterestsGroup } from './scenes/InterestSceneGroup';
 import type { UniverseVisualState } from './types';
 
 interface UniverseSceneProps {
@@ -97,11 +96,6 @@ export function UniverseScene({
         category={visualState.activeSkillCategory}
         skillId={visualState.activeSkillId}
         skillLogoUrl={activeSkillLogoUrl}
-        reducedMotion={reducedMotion}
-      />
-      <InterestsGroup
-        active={visualState.activeSection === 'interests'}
-        category={visualState.activeInterestCategory}
         reducedMotion={reducedMotion}
       />
       <AchievementsGroup

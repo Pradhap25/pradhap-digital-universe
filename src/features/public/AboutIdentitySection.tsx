@@ -8,6 +8,38 @@ interface AboutIdentitySectionProps {
   profile: SiteProfile;
 }
 
+const BIO_HIGHLIGHT_PATTERN =
+  /(National\s+Gold\s+Medalist\s+in\s+Silambam|Best\s+Idea\s+Award|Hon['’]ble\s+Minister\s+Thiru\s+Anbil\s+Mahesh\s+Poyyamozhi)/gi;
+
+function getHighlightClass(segment: string): string | null {
+  const normalized = segment.toLowerCase().replace(/\s+/g, ' ').trim();
+  if (normalized === 'national gold medalist in silambam') {
+    return 'font-semibold text-cyan-300';
+  }
+  if (normalized === 'best idea award') {
+    return 'font-semibold text-purple-400';
+  }
+  if (/^hon['’]ble minister thiru anbil mahesh poyyamozhi$/.test(normalized)) {
+    return 'font-semibold text-blue-400';
+  }
+  return null;
+}
+
+function renderHighlightedBio(bio: string) {
+  const parts = bio.split(BIO_HIGHLIGHT_PATTERN);
+  return parts.map((part, index) => {
+    const highlightClass = getHighlightClass(part);
+    if (!highlightClass) {
+      return part;
+    }
+    return (
+      <span key={`${index}-${part}`} className={highlightClass}>
+        {part}
+      </span>
+    );
+  });
+}
+
 export function AboutIdentitySection({
   profile,
 }: AboutIdentitySectionProps) {
@@ -73,7 +105,7 @@ export function AboutIdentitySection({
             transition={{ duration: 0.45 }}
             className="text-base leading-relaxed text-slate-300 sm:text-[17px] sm:leading-8"
           >
-            {profile.bio}
+            {renderHighlightedBio(profile.bio)}
           </motion.p>
         </motion.div>
       </div>

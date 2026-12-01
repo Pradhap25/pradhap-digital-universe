@@ -3,7 +3,6 @@ import {
   Award,
   BadgeCheck,
   Briefcase,
-  Compass,
   Cpu,
   FlaskConical,
   GraduationCap,
@@ -36,11 +35,10 @@ const UNIVERSE_NODES: readonly NavNode[] = [
   { id: 'experience', label: 'Experience', shortLabel: 'Exp', code: '04', icon: Briefcase },
   { id: 'projects', label: 'Projects', shortLabel: 'Projects', code: '05', icon: Layers },
   { id: 'skills', label: 'Technical Skills', shortLabel: 'Skills', code: '06', icon: Cpu },
-  { id: 'interests', label: 'Area of Interests', shortLabel: 'Interests', code: '07', icon: Compass },
-  { id: 'achievements', label: 'Achievements', shortLabel: 'Awards', code: '08', icon: Award },
-  { id: 'certifications', label: 'Certifications', shortLabel: 'Certs', code: '09', icon: BadgeCheck },
-  { id: 'research', label: 'Research', shortLabel: 'Research', code: '10', icon: FlaskConical },
-  { id: 'contact', label: 'Contact', shortLabel: 'Contact', code: '11', icon: Mail },
+  { id: 'achievements', label: 'Achievements', shortLabel: 'Awards', code: '07', icon: Award },
+  { id: 'certifications', label: 'Certifications', shortLabel: 'Certs', code: '08', icon: BadgeCheck },
+  { id: 'research', label: 'Research', shortLabel: 'Research', code: '09', icon: FlaskConical },
+  { id: 'contact', label: 'Contact', shortLabel: 'Contact', code: '10', icon: Mail },
 ];
 
 interface UniverseNavProps {
