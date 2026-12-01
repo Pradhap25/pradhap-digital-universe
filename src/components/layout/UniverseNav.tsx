@@ -1,7 +1,6 @@
 import { motion, type MotionValue, useSpring } from 'framer-motion';
 import {
   Award,
-  BadgeCheck,
   Briefcase,
   Cpu,
   FlaskConical,
@@ -37,8 +36,7 @@ const UNIVERSE_NODES: readonly NavNode[] = [
   { id: 'research', label: 'Research', shortLabel: 'Research', code: '06', icon: FlaskConical },
   { id: 'achievements', label: 'Achievements', shortLabel: 'Awards', code: '07', icon: Award },
   { id: 'skills', label: 'Technical Skills', shortLabel: 'Skills', code: '08', icon: Cpu },
-  { id: 'certifications', label: 'Certifications', shortLabel: 'Certs', code: '09', icon: BadgeCheck },
-  { id: 'contact', label: 'Contact', shortLabel: 'Contact', code: '10', icon: Mail },
+  { id: 'contact', label: 'Contact', shortLabel: 'Contact', code: '09', icon: Mail },
 ];
 
 interface UniverseNavProps {

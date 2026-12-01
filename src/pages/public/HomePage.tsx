@@ -5,7 +5,6 @@ import { PageShell } from '@/components/layout/PageShell';
 import { UniverseNav } from '@/components/layout/UniverseNav';
 import { VisitorCounter } from '@/components/ui/VisitorCounter';
 import { AboutIdentitySection } from '@/features/public/AboutIdentitySection';
-import { CertificationsSection } from '@/features/public/CertificationsSection';
 import { ContactPortalSection } from '@/features/public/ContactPortalSection';
 import { EducationSection } from '@/features/public/EducationSection';
 import { ExcellenceHallSection } from '@/features/public/ExcellenceHallSection';
@@ -32,7 +31,6 @@ const SECTION_IDS: readonly PortfolioSectionId[] = [
   'research',
   'achievements',
   'skills',
-  'certifications',
   'contact',
 ];
 
@@ -125,11 +123,6 @@ export function HomePage() {
           setActiveSkillCategory(category);
           setActiveSkillId(skillId);
         }}
-      />
-      <CertificationsSection
-        certifications={data.certifications}
-        leadership={data.leadership}
-        softSkills={data.softSkills}
       />
       <ContactPortalSection
         profile={data.profile}
