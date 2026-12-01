@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowDown, Bell, Bot, Camera, Sun, User } from 'lucide-react';
+import { ArrowDown, Bell, Bot, Camera, Clock, FileCheck2, ScanLine, Sun, User } from 'lucide-react';
 import { useState } from 'react';
 import { cn } from '@/components/ui/cn';
 import { useReducedMotionPref } from '@/hooks/useReducedMotionPref';
@@ -8,6 +8,7 @@ import type {
   CaseStudyChatbotPreview,
   CaseStudyDustLevel,
   CaseStudySolarMonitoringPreview,
+  CaseStudyTrafficMonitoringPreview,
   ProjectItem,
 } from '@/types/portfolio';
 
@@ -433,6 +434,249 @@ function SolarMonitoringFeaturePreview({
   );
 }
 
+function TrafficMonitoringFeaturePreview({
+  preview,
+}: {
+  preview: CaseStudyTrafficMonitoringPreview;
+}) {
+  return (
+    <div className="mt-6 rounded-2xl border border-cyan-400/30 bg-slate-950/75 p-5 sm:p-6">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h4 className="text-base font-semibold text-white sm:text-lg">{preview.title}</h4>
+        <span className="rounded-full border border-cyan-400/35 bg-cyan-500/10 px-3 py-0.5 font-mono text-[10px] uppercase tracking-widest text-cyan-200">
+          {preview.badge}
+        </span>
+      </div>
+      <p className="mt-2 font-mono text-[11px] leading-relaxed text-purple-300/90">
+        {preview.subtitle}
+      </p>
+
+      {/* Traffic Monitoring Overview Strip */}
+      <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+        {preview.overviewStats.map((stat) => (
+          <div
+            key={stat.label}
+            className="rounded-xl border border-slate-800/90 bg-slate-900/55 px-3 py-2.5"
+          >
+            <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+              {stat.label}
+            </p>
+            <p className="mt-1 text-xs font-semibold text-cyan-200">{stat.value}</p>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-4 grid gap-4 sm:grid-cols-2">
+        {/* 1. YOLOv11 Heavy Vehicle Detection */}
+        <div className="rounded-xl border border-slate-800/90 bg-slate-900/55 p-4">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-xs font-semibold text-cyan-200 sm:text-sm">
+              {preview.detectionTitle}
+            </p>
+            <Camera className="h-4 w-4 text-cyan-300" aria-hidden="true" />
+          </div>
+
+          {/* Frontend CSS + SVG Simulated Road Camera View */}
+          <div
+            aria-label="Simulated YOLOv11 heavy vehicle detection camera view"
+            className="relative mt-3 h-28 overflow-hidden rounded-lg border border-slate-800 bg-[#071024]"
+          >
+            {/* Camera frame tag */}
+            <span className="absolute left-2 top-1.5 font-mono text-[9px] uppercase tracking-widest text-slate-400">
+              CAM 01 • ROAD VIEW (SAMPLE)
+            </span>
+
+            {/* Road lane stripes */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 bottom-0 h-8 border-t border-slate-700/70 bg-slate-900/90"
+            >
+              <div className="mx-auto mt-3.5 flex w-4/5 justify-between">
+                <span className="h-0.5 w-6 bg-slate-600/80" />
+                <span className="h-0.5 w-6 bg-slate-600/80" />
+                <span className="h-0.5 w-6 bg-slate-600/80" />
+                <span className="h-0.5 w-6 bg-slate-600/80" />
+              </div>
+            </div>
+
+            {/* YOLOv11 Bounding Box + Heavy Vehicle SVG */}
+            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded border border-dashed border-cyan-400 bg-cyan-500/5 px-3 pb-1 pt-3.5 shadow-[0_0_16px_rgba(34,211,238,0.18)]">
+              <span className="absolute -top-2.5 left-1 rounded bg-cyan-400 px-1.5 py-0.5 font-mono text-[8px] font-bold uppercase tracking-wider text-slate-950">
+                {preview.detectionLabel}
+              </span>
+              <svg
+                viewBox="0 0 110 42"
+                className="h-11 w-28 text-blue-200"
+                fill="none"
+                aria-hidden="true"
+              >
+                {/* Cargo container */}
+                <rect
+                  x="6"
+                  y="7"
+                  width="64"
+                  height="22"
+                  rx="2"
+                  fill="#0f2547"
+                  stroke="#38bdf8"
+                  strokeWidth="1.5"
+                />
+                {/* Cab */}
+                <path
+                  d="M72 13H92L101 21V29H72V13Z"
+                  fill="#1e3a6e"
+                  stroke="#60a5fa"
+                  strokeWidth="1.5"
+                />
+                <path d="M77 16H89L95 21H77V16Z" fill="#22d3ee" fillOpacity="0.3" />
+                {/* Wheels */}
+                <circle cx="22" cy="33" r="5" fill="#091124" stroke="#94a3b8" strokeWidth="1.5" />
+                <circle cx="54" cy="33" r="5" fill="#091124" stroke="#94a3b8" strokeWidth="1.5" />
+                <circle cx="88" cy="33" r="5" fill="#091124" stroke="#94a3b8" strokeWidth="1.5" />
+              </svg>
+            </div>
+          </div>
+
+          <div className="mt-2.5 flex items-center justify-between text-xs">
+            <span className="text-slate-400">Sample Confidence</span>
+            <span className="font-mono text-[11px] text-cyan-300">
+              {preview.detectionConfidenceSample}
+            </span>
+          </div>
+        </div>
+
+        {/* 2. ANPR Number Plate Detection */}
+        <div className="rounded-xl border border-slate-800/90 bg-slate-900/55 p-4">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-xs font-semibold text-blue-200 sm:text-sm">
+              {preview.anprTitle}
+            </p>
+            <ScanLine className="h-4 w-4 text-blue-300" aria-hidden="true" />
+          </div>
+
+          <div className="mt-3 rounded-lg border border-blue-400/35 bg-[#071024] p-3">
+            <p className="font-mono text-[9px] uppercase tracking-widest text-slate-400">
+              CAM 02 • ANPR PLATE CAPTURE (SAMPLE)
+            </p>
+            <div className="mt-2.5 flex items-center justify-center rounded-md border-2 border-cyan-400/50 bg-slate-950/90 px-3 py-2">
+              <span className="font-mono text-base font-bold tracking-[0.22em] text-cyan-200">
+                {preview.samplePlateNumber}
+              </span>
+            </div>
+          </div>
+
+          <div className="mt-3 space-y-1.5 text-xs">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-slate-400">Recognition Status</span>
+              <span className="font-mono text-[11px] text-blue-200">{preview.anprStatus}</span>
+            </div>
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-slate-400">Captured Category</span>
+              <span className="font-mono text-[11px] text-cyan-300">
+                {preview.anprVehicleCategory}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* 3. Restricted Entry Time Validation */}
+        <div className="rounded-xl border border-slate-800/90 bg-slate-900/55 p-4">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-xs font-semibold text-purple-200 sm:text-sm">
+              {preview.restrictionTitle}
+            </p>
+            <Clock className="h-4 w-4 text-purple-300" aria-hidden="true" />
+          </div>
+
+          <div className="mt-3 space-y-1.5 text-xs">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-slate-400">Restricted Window</span>
+              <span className="font-mono text-[11px] text-slate-200">
+                {preview.configuredWindow}
+              </span>
+            </div>
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-slate-400">Sample Time</span>
+              <span className="font-mono text-[11px] text-cyan-300">
+                {preview.sampleCurrentTime}
+              </span>
+            </div>
+          </div>
+
+          {/* Time-status bar */}
+          <div className="mt-3 rounded-lg border border-slate-800 bg-slate-950/75 p-2.5">
+            <div className="flex items-center justify-between font-mono text-[9px] text-slate-400">
+              <span>08:00 AM</span>
+              <span className="text-cyan-300">09:15 AM</span>
+              <span>10:00 AM</span>
+            </div>
+            <div className="relative mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+              <div className="h-full w-full bg-gradient-to-r from-cyan-400/60 via-purple-400/70 to-blue-400/60" />
+            </div>
+            <div className="mt-2.5 flex items-center gap-2 font-mono text-[10px]">
+              <span
+                className={cn(
+                  'rounded border px-2 py-0.5 font-semibold',
+                  preview.entryStatus === 'RESTRICTED'
+                    ? 'border-purple-400/60 bg-purple-500/20 text-purple-200'
+                    : 'border-slate-700 text-slate-500',
+                )}
+              >
+                RESTRICTED
+              </span>
+              <span
+                className={cn(
+                  'rounded border px-2 py-0.5',
+                  preview.entryStatus === 'ALLOWED'
+                    ? 'border-cyan-400/60 bg-cyan-500/20 text-cyan-200'
+                    : 'border-slate-800 text-slate-500',
+                )}
+              >
+                ALLOWED
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* 4. Automated Fine Generation */}
+        <div className="rounded-xl border border-slate-800/90 bg-slate-900/55 p-4">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-xs font-semibold text-cyan-200 sm:text-sm">
+              {preview.fineTitle}
+            </p>
+            <FileCheck2 className="h-4 w-4 text-cyan-300" aria-hidden="true" />
+          </div>
+
+          <div className="mt-2.5 space-y-1.5 text-xs">
+            {preview.violationRecord.map((row) => (
+              <div key={row.label} className="flex items-center justify-between gap-2">
+                <span className="text-slate-400">{row.label}</span>
+                <span className="font-mono text-[11px] text-slate-200">{row.value}</span>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-3 flex items-center justify-between gap-2 border-t border-slate-800/80 pt-2.5 text-xs">
+            <span className="font-medium text-purple-200">{preview.manualFineLabel}</span>
+            <span className="rounded border border-purple-400/35 bg-purple-500/10 px-2 py-0.5 font-mono text-[10px] text-purple-200">
+              {preview.manualFineStatus}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Full-Width Notification Panel */}
+      <div className="mt-4 flex items-start gap-3 rounded-xl border border-purple-400/35 bg-purple-500/10 px-4 py-3">
+        <Bell className="mt-0.5 h-4 w-4 shrink-0 text-purple-300" aria-hidden="true" />
+        <div>
+          <p className="text-xs font-semibold text-purple-200">{preview.notificationTitle}</p>
+          <p className="mt-0.5 text-xs text-slate-300">{preview.notificationMessage}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function ProjectsWorldSection({
   projects,
   onProjectChange,
@@ -494,6 +738,7 @@ export function ProjectsWorldSection({
   const workflowOutcome = cleanText(cs?.workflowAndOutcome);
   const chatbotPreview = cs?.chatbotPreview;
   const solarMonitoringPreview = cs?.solarMonitoringPreview;
+  const trafficMonitoringPreview = cs?.trafficMonitoringPreview;
 
   const archHeading = cleanText(cs?.architectureHeading);
   const archSummary = cleanText(cs?.architectureSummary);
@@ -779,7 +1024,8 @@ export function ProjectsWorldSection({
               expectedBenefits.length > 0 ||
               workflowOutcome ||
               chatbotPreview ||
-              solarMonitoringPreview ? (
+              solarMonitoringPreview ||
+              trafficMonitoringPreview ? (
                 <div className="mt-5 space-y-6">
                   {solutionParagraphs.length > 0 ? (
                     <div className="space-y-3 text-sm leading-relaxed text-slate-200 sm:text-base sm:leading-7">
@@ -857,6 +1103,10 @@ export function ProjectsWorldSection({
 
                   {solarMonitoringPreview ? (
                     <SolarMonitoringFeaturePreview preview={solarMonitoringPreview} />
+                  ) : null}
+
+                  {trafficMonitoringPreview ? (
+                    <TrafficMonitoringFeaturePreview preview={trafficMonitoringPreview} />
                   ) : null}
                 </div>
               ) : (

@@ -211,6 +211,30 @@ export interface CaseStudySolarMonitoringPreview {
   notificationMessage: string;
 }
 
+export interface CaseStudyTrafficMonitoringPreview {
+  title: string;
+  badge: string;
+  subtitle: string;
+  overviewStats: { label: string; value: string }[];
+  detectionTitle: string;
+  detectionLabel: string;
+  detectionConfidenceSample: string;
+  anprTitle: string;
+  samplePlateNumber: string;
+  anprStatus: string;
+  anprVehicleCategory: string;
+  restrictionTitle: string;
+  configuredWindow: string;
+  sampleCurrentTime: string;
+  entryStatus: 'RESTRICTED' | 'ALLOWED';
+  fineTitle: string;
+  violationRecord: { label: string; value: string }[];
+  manualFineLabel: string;
+  manualFineStatus: string;
+  notificationTitle: string;
+  notificationMessage: string;
+}
+
 export interface ProjectCaseStudy {
   shortDescription?: string;
   problemHeading?: string;
@@ -235,6 +259,7 @@ export interface ProjectCaseStudy {
   workflowAndOutcome?: string;
   chatbotPreview?: CaseStudyChatbotPreview;
   solarMonitoringPreview?: CaseStudySolarMonitoringPreview;
+  trafficMonitoringPreview?: CaseStudyTrafficMonitoringPreview;
   architectureHeading?: string;
   architectureSummary?: string;
   architectureDiagramUrl?: string;

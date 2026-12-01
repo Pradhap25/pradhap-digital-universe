@@ -409,6 +409,42 @@ export const portfolioSeedData: PortfolioData = {
           'Improves monitoring of peak-hour road restrictions.',
           'Supports efficient traffic-rule enforcement.',
         ],
+        trafficMonitoringPreview: {
+          title: 'AI Traffic Monitoring',
+          badge: 'ILLUSTRATIVE PREVIEW',
+          subtitle:
+            'Illustrative Concept Preview – AI-powered heavy vehicle detection, ANPR recognition, restricted entry monitoring, and automated fine management.',
+          overviewStats: [
+            { label: 'Monitoring Status', value: 'Active (Sample)' },
+            { label: 'Heavy Vehicles Detected', value: '04 (Sample)' },
+            { label: 'Restricted Entry Violations', value: '01 (Sample)' },
+            { label: 'Fine Records', value: '01 Auto / Manual Ready' },
+          ],
+          detectionTitle: '1. YOLOv11 Heavy Vehicle Detection',
+          detectionLabel: 'HEAVY VEHICLE',
+          detectionConfidenceSample: '0.94 (Illustrative Sample)',
+          anprTitle: '2. ANPR Number Plate Detection',
+          samplePlateNumber: 'TN 37 AB 1234',
+          anprStatus: 'Plate Captured (Sample)',
+          anprVehicleCategory: 'Heavy Vehicle',
+          restrictionTitle: '3. Restricted Entry Time Validation',
+          configuredWindow: '08:00 AM – 10:00 AM (Configurable)',
+          sampleCurrentTime: '09:15 AM (Illustrative)',
+          entryStatus: 'RESTRICTED',
+          fineTitle: '4. Automated Fine Generation',
+          violationRecord: [
+            { label: 'Vehicle Reg. No.', value: 'TN 37 AB 1234 (Sample)' },
+            { label: 'Vehicle Type', value: 'Heavy Vehicle' },
+            { label: 'Detection Time', value: '09:15 AM (Sample)' },
+            { label: 'Restriction Status', value: 'Restricted Window' },
+            { label: 'Fine Generation Status', value: 'Auto Process Initiated (Sample)' },
+          ],
+          manualFineLabel: 'Manual Fine Entry',
+          manualFineStatus: 'Available Option When Required',
+          notificationTitle: 'Traffic Violation Alert (Sample)',
+          notificationMessage:
+            'Heavy vehicle detected during the configured restricted entry period. ANPR number plate captured. Fine processing initiated.',
+        },
         architectureNodes: [
           {
             type: 'split',
