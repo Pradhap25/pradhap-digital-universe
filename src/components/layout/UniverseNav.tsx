@@ -34,10 +34,10 @@ const UNIVERSE_NODES: readonly NavNode[] = [
   { id: 'education', label: 'Education', shortLabel: 'Edu', code: '03', icon: GraduationCap },
   { id: 'experience', label: 'Experience', shortLabel: 'Exp', code: '04', icon: Briefcase },
   { id: 'projects', label: 'Projects', shortLabel: 'Projects', code: '05', icon: Layers },
-  { id: 'skills', label: 'Technical Skills', shortLabel: 'Skills', code: '06', icon: Cpu },
+  { id: 'research', label: 'Research', shortLabel: 'Research', code: '06', icon: FlaskConical },
   { id: 'achievements', label: 'Achievements', shortLabel: 'Awards', code: '07', icon: Award },
-  { id: 'certifications', label: 'Certifications', shortLabel: 'Certs', code: '08', icon: BadgeCheck },
-  { id: 'research', label: 'Research', shortLabel: 'Research', code: '09', icon: FlaskConical },
+  { id: 'skills', label: 'Technical Skills', shortLabel: 'Skills', code: '08', icon: Cpu },
+  { id: 'certifications', label: 'Certifications', shortLabel: 'Certs', code: '09', icon: BadgeCheck },
   { id: 'contact', label: 'Contact', shortLabel: 'Contact', code: '10', icon: Mail },
 ];
 

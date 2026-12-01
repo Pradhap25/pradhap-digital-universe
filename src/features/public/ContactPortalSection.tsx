@@ -97,7 +97,7 @@ export function ContactPortalSection({ profile, footer }: ContactPortalSectionPr
           <div className="flex flex-col justify-between space-y-6 lg:col-span-5">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.24em] text-cyan-400">
-                11 // Connect With the Future
+                10 // Connect With the Future
               </p>
               <h2
                 id="contact-heading"

@@ -130,7 +130,7 @@ export function SkillsUniverseSection({
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <p className="font-mono text-xs uppercase tracking-[0.24em] text-cyan-400">
-              05 // Technology Universe
+              08 // Technology Universe
             </p>
             <h2
               id="skills-heading"

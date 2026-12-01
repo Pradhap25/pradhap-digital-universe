@@ -4,12 +4,10 @@ import { type MutableRefObject, useMemo, useRef } from 'react';
 import { Color, type PointLight } from 'three';
 import type { PortfolioSectionId } from '@/types/portfolio';
 import {
-  AchievementsGroup,
   CertificationsGroup,
   ContactRelayGroup,
   ExperienceGroup,
   HeroCoreGroup,
-  ResearchGroup,
   SkillsGroup,
 } from './scenes/SectionSceneGroups';
 import type { UniverseVisualState } from './types';
@@ -98,17 +96,8 @@ export function UniverseScene({
         skillLogoUrl={activeSkillLogoUrl}
         reducedMotion={reducedMotion}
       />
-      <AchievementsGroup
-        active={visualState.activeSection === 'achievements'}
-        achievementId={visualState.activeAchievementId}
-        reducedMotion={reducedMotion}
-      />
       <CertificationsGroup
         active={visualState.activeSection === 'certifications'}
-        reducedMotion={reducedMotion}
-      />
-      <ResearchGroup
-        active={visualState.activeSection === 'research'}
         reducedMotion={reducedMotion}
       />
       <ContactRelayGroup

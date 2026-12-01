@@ -29,10 +29,10 @@ const SECTION_IDS: readonly PortfolioSectionId[] = [
   'education',
   'experience',
   'projects',
-  'skills',
-  'achievements',
-  'certifications',
   'research',
+  'achievements',
+  'skills',
+  'certifications',
   'contact',
 ];
 
@@ -114,6 +114,11 @@ export function HomePage() {
         projects={data.projects}
         onProjectChange={setActiveProjectId}
       />
+      <ResearchLabSection research={data.research} />
+      <ExcellenceHallSection
+        achievements={data.achievements}
+        onAchievementFocus={setActiveAchievementId}
+      />
       <SkillsUniverseSection
         skills={data.skills}
         onSkillFocusChange={(category, skillId) => {
@@ -121,16 +126,11 @@ export function HomePage() {
           setActiveSkillId(skillId);
         }}
       />
-      <ExcellenceHallSection
-        achievements={data.achievements}
-        onAchievementFocus={setActiveAchievementId}
-      />
       <CertificationsSection
         certifications={data.certifications}
         leadership={data.leadership}
         softSkills={data.softSkills}
       />
-      <ResearchLabSection research={data.research} />
       <ContactPortalSection
         profile={data.profile}
         footer={<Footer profile={data.profile} />}
