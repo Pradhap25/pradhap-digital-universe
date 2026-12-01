@@ -1,11 +1,13 @@
 import { motion } from 'framer-motion';
-import { ArrowDown, Bot, User } from 'lucide-react';
+import { ArrowDown, Bell, Bot, Camera, Sun, User } from 'lucide-react';
 import { useState } from 'react';
 import { cn } from '@/components/ui/cn';
 import { useReducedMotionPref } from '@/hooks/useReducedMotionPref';
 import type {
   CaseStudyArchitectureNode,
   CaseStudyChatbotPreview,
+  CaseStudyDustLevel,
+  CaseStudySolarMonitoringPreview,
   ProjectItem,
 } from '@/types/portfolio';
 
@@ -237,6 +239,200 @@ function ChatbotFeaturePreview({ preview }: { preview: CaseStudyChatbotPreview }
   );
 }
 
+const DUST_VISUAL_STYLE: Record<
+  CaseStudyDustLevel['level'],
+  { border: string; overlay: string; badge: string }
+> = {
+  clean: {
+    border: 'border-cyan-400/35',
+    overlay: 'bg-transparent',
+    badge: 'text-cyan-300',
+  },
+  low: {
+    border: 'border-blue-400/35',
+    overlay: 'bg-amber-200/12',
+    badge: 'text-blue-300',
+  },
+  moderate: {
+    border: 'border-purple-400/35',
+    overlay: 'bg-amber-300/25',
+    badge: 'text-purple-300',
+  },
+  high: {
+    border: 'border-amber-400/45',
+    overlay: 'bg-amber-400/45',
+    badge: 'text-amber-300',
+  },
+};
+
+function DustComparisonGrid({ levels }: { levels: CaseStudyDustLevel[] }) {
+  return (
+    <div className="pt-2">
+      <p className="mb-3 font-mono text-xs uppercase tracking-[0.18em] text-cyan-300">
+        Visual Condition Comparison (Illustrative)
+      </p>
+      <div className="grid gap-3 sm:grid-cols-2">
+        {levels.map((item) => {
+          const style = DUST_VISUAL_STYLE[item.level];
+          return (
+            <div
+              key={item.level}
+              className={cn(
+                'rounded-xl border bg-slate-950/60 p-3.5',
+                style.border,
+              )}
+            >
+              {/* Stylized mini photovoltaic cell surface */}
+              <div className="relative h-14 overflow-hidden rounded-lg border border-slate-700/80 bg-[#0b1b3a]">
+                <div
+                  aria-hidden="true"
+                  className="grid h-full w-full grid-cols-6 grid-rows-2 gap-px bg-cyan-400/15 p-px"
+                >
+                  {Array.from({ length: 12 }).map((_, cellIdx) => (
+                    <div key={cellIdx} className="bg-[#0d2248]/95" />
+                  ))}
+                </div>
+                <div
+                  aria-hidden="true"
+                  className={cn('pointer-events-none absolute inset-0', style.overlay)}
+                />
+              </div>
+              <p className={cn('mt-2.5 text-xs font-semibold sm:text-sm', style.badge)}>
+                {item.label}
+              </p>
+              <p className="mt-1 text-xs leading-relaxed text-slate-400">{item.caption}</p>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function SolarMonitoringFeaturePreview({
+  preview,
+}: {
+  preview: CaseStudySolarMonitoringPreview;
+}) {
+  return (
+    <div className="mt-6 rounded-2xl border border-cyan-400/30 bg-slate-950/75 p-5 sm:p-6">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h4 className="text-base font-semibold text-white sm:text-lg">{preview.title}</h4>
+        <span className="rounded-full border border-cyan-400/35 bg-cyan-500/10 px-3 py-0.5 font-mono text-[10px] uppercase tracking-widest text-cyan-200">
+          Illustrative Preview
+        </span>
+      </div>
+      <p className="mt-2 font-mono text-[11px] leading-relaxed text-purple-300/90">
+        {preview.disclaimer}
+      </p>
+
+      <div className="mt-5 grid gap-4 sm:grid-cols-2">
+        {/* 1. Solar Farm Overview */}
+        <div className="rounded-xl border border-slate-800/90 bg-slate-900/55 p-4">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-xs font-semibold text-cyan-200 sm:text-sm">
+              {preview.farmOverviewTitle}
+            </p>
+            <Camera className="h-4 w-4 text-cyan-300" aria-hidden="true" />
+          </div>
+          <div
+            aria-hidden="true"
+            className="mt-3 grid grid-cols-4 gap-1.5 rounded-lg border border-slate-800 bg-slate-950/80 p-2.5"
+          >
+            {Array.from({ length: 8 }).map((_, idx) => (
+              <div
+                key={idx}
+                className={cn(
+                  'h-6 rounded border',
+                  idx === 5 || idx === 6
+                    ? 'border-amber-400/50 bg-amber-400/20'
+                    : 'border-cyan-400/25 bg-[#0d2248]',
+                )}
+              />
+            ))}
+          </div>
+          <p className="mt-2.5 text-xs text-slate-400">{preview.farmOverviewCaption}</p>
+        </div>
+
+        {/* 2. Dust Detection Preview */}
+        <div className="rounded-xl border border-slate-800/90 bg-slate-900/55 p-4">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-xs font-semibold text-blue-200 sm:text-sm">
+              {preview.dustDetectionTitle}
+            </p>
+            <Sun className="h-4 w-4 text-blue-300" aria-hidden="true" />
+          </div>
+          <div className="mt-3 grid grid-cols-2 gap-2.5">
+            <div className="rounded-lg border border-cyan-400/35 bg-[#0d2248] p-2.5 text-center">
+              <p className="font-mono text-[10px] uppercase text-cyan-300">Clean Region</p>
+            </div>
+            <div className="rounded-lg border border-amber-400/50 bg-amber-400/20 p-2.5 text-center">
+              <p className="font-mono text-[10px] uppercase text-amber-200">Dust Detected</p>
+            </div>
+          </div>
+          <p className="mt-2.5 text-xs text-slate-400">{preview.dustDetectionCaption}</p>
+        </div>
+
+        {/* 3. Dust Severity */}
+        <div className="rounded-xl border border-slate-800/90 bg-slate-900/55 p-4">
+          <p className="text-xs font-semibold text-purple-200 sm:text-sm">
+            {preview.severityTitle}
+          </p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {preview.severityLevels.map((level, idx) => (
+              <span
+                key={level}
+                className={cn(
+                  'rounded-lg border px-2.5 py-1 font-mono text-[11px]',
+                  idx === 0
+                    ? 'border-cyan-400/40 bg-cyan-500/10 text-cyan-200'
+                    : idx === 1
+                      ? 'border-blue-400/40 bg-blue-500/10 text-blue-200'
+                      : idx === 2
+                        ? 'border-purple-400/40 bg-purple-500/10 text-purple-200'
+                        : 'border-amber-400/45 bg-amber-500/10 text-amber-200',
+                )}
+              >
+                {level}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {/* 4. Efficiency Impact */}
+        <div className="rounded-xl border border-slate-800/90 bg-slate-900/55 p-4">
+          <p className="text-xs font-semibold text-cyan-200 sm:text-sm">
+            {preview.efficiencyTitle}
+          </p>
+          <div className="mt-2.5 space-y-1.5">
+            {preview.efficiencyMetrics.map((metric) => (
+              <div
+                key={metric.label}
+                className="flex items-center justify-between gap-2 text-xs"
+              >
+                <span className="text-slate-300">{metric.label}</span>
+                <span className="font-mono text-[11px] text-cyan-300">{metric.value}</span>
+              </div>
+            ))}
+          </div>
+          <p className="mt-2.5 font-mono text-[10px] leading-relaxed text-slate-400">
+            {preview.efficiencyNote}
+          </p>
+        </div>
+      </div>
+
+      {/* 5. Maintenance Notification */}
+      <div className="mt-4 flex items-start gap-3 rounded-xl border border-purple-400/35 bg-purple-500/10 px-4 py-3">
+        <Bell className="mt-0.5 h-4 w-4 shrink-0 text-purple-300" aria-hidden="true" />
+        <div>
+          <p className="text-xs font-semibold text-purple-200">{preview.notificationTitle}</p>
+          <p className="mt-0.5 text-xs text-slate-300">{preview.notificationMessage}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function ProjectsWorldSection({
   projects,
   onProjectChange,
@@ -276,6 +472,7 @@ export function ProjectsWorldSection({
         );
   const problemChallengesTitle = cleanText(cs?.problemChallengesTitle);
   const problemChallenges = cleanList(cs?.problemChallenges);
+  const dustComparisonLevels = cs?.dustComparisonLevels ?? [];
 
   const whatIBuiltHeading = cleanText(cs?.whatIBuiltHeading);
   const whatIBuiltParagraphs =
@@ -296,6 +493,7 @@ export function ProjectsWorldSection({
   const expectedBenefits = cleanList(cs?.expectedBenefits);
   const workflowOutcome = cleanText(cs?.workflowAndOutcome);
   const chatbotPreview = cs?.chatbotPreview;
+  const solarMonitoringPreview = cs?.solarMonitoringPreview;
 
   const archHeading = cleanText(cs?.architectureHeading);
   const archSummary = cleanText(cs?.architectureSummary);
@@ -427,7 +625,9 @@ export function ProjectsWorldSection({
                   className="mt-3 h-px w-24 bg-gradient-to-r from-cyan-400/75 via-blue-500/40 to-transparent"
                 />
 
-                {problemParagraphs.length > 0 || problemChallenges.length > 0 ? (
+                {problemParagraphs.length > 0 ||
+                problemChallenges.length > 0 ||
+                dustComparisonLevels.length > 0 ? (
                   <div className="mt-5 space-y-4 text-sm leading-relaxed text-slate-300 sm:text-base sm:leading-7">
                     {problemParagraphs.map((paragraph) => (
                       <p key={paragraph}>{paragraph}</p>
@@ -452,6 +652,10 @@ export function ProjectsWorldSection({
                           ))}
                         </ul>
                       </div>
+                    ) : null}
+
+                    {dustComparisonLevels.length > 0 ? (
+                      <DustComparisonGrid levels={dustComparisonLevels} />
                     ) : null}
                   </div>
                 ) : (
@@ -503,10 +707,16 @@ export function ProjectsWorldSection({
                         </p>
                       ) : null}
                       <div className="grid gap-4 sm:grid-cols-2">
-                        {implementationGroups.map((group) => (
+                        {implementationGroups.map((group, groupIdx) => (
                           <div
                             key={group.title}
-                            className="rounded-xl border border-slate-800/90 bg-slate-950/60 p-4 backdrop-blur-sm"
+                            className={cn(
+                              'rounded-xl border border-slate-800/90 bg-slate-950/60 p-4 backdrop-blur-sm',
+                              implementationGroups.length % 2 === 1 &&
+                                groupIdx === implementationGroups.length - 1
+                                ? 'sm:col-span-2'
+                                : undefined,
+                            )}
                           >
                             <h5 className="text-sm font-semibold text-cyan-200">
                               {group.title}
@@ -568,7 +778,8 @@ export function ProjectsWorldSection({
               workflowSteps.length > 0 ||
               expectedBenefits.length > 0 ||
               workflowOutcome ||
-              chatbotPreview ? (
+              chatbotPreview ||
+              solarMonitoringPreview ? (
                 <div className="mt-5 space-y-6">
                   {solutionParagraphs.length > 0 ? (
                     <div className="space-y-3 text-sm leading-relaxed text-slate-200 sm:text-base sm:leading-7">
@@ -642,6 +853,10 @@ export function ProjectsWorldSection({
 
                   {chatbotPreview ? (
                     <ChatbotFeaturePreview preview={chatbotPreview} />
+                  ) : null}
+
+                  {solarMonitoringPreview ? (
+                    <SolarMonitoringFeaturePreview preview={solarMonitoringPreview} />
                   ) : null}
                 </div>
               ) : (

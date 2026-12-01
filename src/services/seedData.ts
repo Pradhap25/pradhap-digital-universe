@@ -742,7 +742,7 @@ export const portfolioSeedData: PortfolioData = {
     },
     {
       id: 'proj-solar-dust',
-      title: 'Solar Panel Dust Detection System',
+      title: 'AI-Based Solar Panel Dust Detection and Power Loss Estimation System',
       slug: 'solar-panel-dust-detection',
       domainLabel: 'Deep Learning • Condition Monitoring',
       tagline: 'ResNet-style deep learning vision model for solar panel dust monitoring and maintenance support.',
@@ -761,15 +761,265 @@ export const portfolioSeedData: PortfolioData = {
         'Enabled condition monitoring and maintenance decision support by accurately identifying dust-related performance degradation.',
       ],
       caseStudy: {
-        problemStatement: '',
-        problemImportance: '',
-        whatIBuilt: '',
-        featuresAndImplementation: [],
-        solutionOverview: '',
-        workflowAndOutcome: '',
-        architectureSummary: '',
-        architectureDiagramUrl: '',
-        architectureStages: [],
+        shortDescription:
+          'A computer vision and deep learning project focused on camera-based dust detection across large-scale solar farms, dust-level assessment, approximate power generation loss estimation, and maintenance notification support.',
+        problemHeading: 'Detecting Dust Accumulation and Monitoring Solar Panel Efficiency',
+        problemParagraphs: [
+          'Large-scale solar farms contain thousands of solar panels spread across extensive areas. These panels are continuously exposed to environmental conditions such as dust, dirt, and airborne particles.',
+          'Over time, dust accumulates on solar panel surfaces and reduces the amount of sunlight reaching the photovoltaic cells. This can negatively affect electricity generation and overall panel efficiency.',
+          'In large solar farms, manually inspecting every panel is difficult, time-consuming, and inefficient. Furthermore, dust accumulation may not always be easily noticeable, making it challenging to identify which panels require cleaning and when maintenance should be performed.',
+          'A monitoring system is needed to automatically detect dust accumulation using cameras, estimate its potential impact on solar power generation, and notify maintenance teams when dust-related performance reduction is identified.',
+        ],
+        problemChallengesTitle: 'Key Challenges',
+        problemChallenges: [
+          'Dust accumulation across large solar farm installations.',
+          'Difficulty identifying dusty panels through manual inspection.',
+          'Continuous monitoring of extensive solar panel areas.',
+          'Detecting even small levels of dust accumulation.',
+          'Understanding the potential impact of dust on panel efficiency.',
+          'Estimating approximate electricity generation loss.',
+          'Identifying panels that may require cleaning or maintenance.',
+        ],
+        dustComparisonLevels: [
+          {
+            level: 'clean',
+            label: 'Clean Solar Panel',
+            caption: 'Clear surface for unobstructed sunlight reception',
+          },
+          {
+            level: 'low',
+            label: 'Light Dust',
+            caption: 'Minor airborne particle layer starting to settle',
+          },
+          {
+            level: 'moderate',
+            label: 'Moderate Dust',
+            caption: 'Noticeable surface coverage affecting light intake',
+          },
+          {
+            level: 'high',
+            label: 'Heavy Dust',
+            caption: 'Dense accumulation indicating priority cleaning need',
+          },
+        ],
+        whatIBuiltHeading:
+          'An AI-Powered Solar Panel Dust Detection and Efficiency Monitoring System',
+        whatIBuiltParagraphs: [
+          'I developed an AI-based solar panel monitoring system using computer vision and deep learning techniques to identify dust accumulation on solar panels.',
+          'The project focuses on camera-based monitoring, deep learning model experimentation, dust-level identification, and approximate power generation loss estimation.',
+          'I explored different deep learning approaches, including CNN-based techniques, YOLO, ResNet, and FaceNet, while experimenting with suitable models for the detection task.',
+        ],
+        implementationGroupsTitle: 'Core Components',
+        implementationGroups: [
+          {
+            title: 'A. Camera-Based Solar Panel Monitoring',
+            items: [
+              'Uses camera input to monitor solar panel surfaces.',
+              'Supports visual inspection of panels across large-scale solar farms.',
+              'Helps identify visible dust accumulation.',
+              'Reduces dependency on continuous manual inspection.',
+            ],
+          },
+          {
+            title: 'B. Deep Learning-Based Dust Detection',
+            items: [
+              'Explores CNN-based image analysis techniques.',
+              'Experiments with YOLO for visual detection.',
+              'Explores ResNet and FaceNet as model experimentation approaches (not claimed as simultaneously deployed in production).',
+              'Identifies dust-affected areas on solar panel images.',
+            ],
+          },
+          {
+            title: 'C. Dust-Level Assessment',
+            items: [
+              'Identifies whether visible dust is present.',
+              'Represents different levels of dust accumulation.',
+              'Highlights affected panel regions.',
+              'Supports identification of panels that may need maintenance.',
+            ],
+          },
+          {
+            title: 'D. Solar Panel Efficiency Estimation',
+            items: [
+              'Estimates potential efficiency reduction based on detected dust accumulation.',
+              'Illustrates how dust coverage may affect solar power generation.',
+              'Provides an approximate view of potential electricity generation loss.',
+              'Helps users understand the impact of dust on individual panels and larger solar installations.',
+            ],
+          },
+          {
+            title: 'E. Notification and Maintenance Support',
+            items: [
+              'Notifies users when dust accumulation is detected.',
+              'Highlights panels that may require cleaning.',
+              'Supports maintenance prioritization based on detected dust levels.',
+            ],
+          },
+        ],
+        solutionHeading: 'From Camera-Based Dust Detection to Estimated Power Loss',
+        solutionParagraphs: [
+          'The proposed system uses camera-based monitoring and deep learning techniques to identify dust accumulation on solar panels.',
+          'After detecting dust, the system assesses its severity and estimates how much solar panel efficiency and potential electricity generation may be affected.',
+          'This provides solar farm operators with useful information to identify dust-affected panels and prioritize maintenance activities.',
+        ],
+        workflowSteps: [
+          {
+            step: 'Step 01 – Solar Panel Monitoring',
+            title: 'Solar Panel Monitoring',
+            description:
+              'Camera-based monitoring captures images of solar panels across large-scale solar farm installations. The captured images are used to inspect the visible condition of the panel surfaces.',
+          },
+          {
+            step: 'Step 02 – Image Processing',
+            title: 'Image Processing',
+            description:
+              'The captured images are passed through the image-processing and deep learning workflow for further examination.',
+          },
+          {
+            step: 'Step 03 – AI-Based Dust Detection',
+            title: 'AI-Based Dust Detection',
+            description:
+              'The deep learning model identifies visible dust accumulation on solar panel surfaces. The system aims to detect even small amounts of visible dust.',
+          },
+          {
+            step: 'Step 04 – Dust-Level Assessment',
+            title: 'Dust-Level Assessment',
+            description:
+              'The detected dust is assessed to understand its approximate severity across illustrative visual categories:',
+            highlights: [
+              'Clean – No significant visible dust.',
+              'Low Dust – Small amount of dust detected.',
+              'Moderate Dust – Noticeable dust accumulation.',
+              'High Dust – Significant dust accumulation.',
+            ],
+            note: 'Categories are illustrative visual classifications used to convey dust severity.',
+          },
+          {
+            step: 'Step 05 – Efficiency Impact Estimation',
+            title: 'Efficiency Impact Estimation',
+            description:
+              'Based on the detected dust level, the system estimates the potential reduction in solar panel efficiency. If a small region of a large solar installation is affected by dust, the system helps identify that region and illustrate its possible contribution to overall generation loss.',
+          },
+          {
+            step: 'Step 06 – Approximate Electricity Loss Estimation',
+            title: 'Approximate Electricity Loss Estimation',
+            description:
+              'The system presents an estimated view of the electricity that may not be generated due to dust-related efficiency reduction:',
+            highlights: [
+              'Estimated efficiency reduction.',
+              'Estimated power generation impact.',
+              'Approximate electricity loss.',
+              'Dust-affected panel area.',
+            ],
+            note: 'All outputs are approximate estimates only. Actual power generation loss depends on panel specifications, irradiance, temperature, shading, and other operating conditions.',
+          },
+          {
+            step: 'Step 07 – Notification and Maintenance',
+            title: 'Notification and Maintenance',
+            description:
+              'When dust accumulation is identified, the system notifies the user or maintenance team to help identify affected panels and plan cleaning activities more efficiently.',
+          },
+        ],
+        expectedBenefitsTitle: 'Expected Benefits',
+        expectedBenefits: [
+          'Automated visual monitoring of solar panels.',
+          'Early identification of visible dust accumulation.',
+          'Better awareness of dust-related efficiency reduction.',
+          'Approximate estimation of potential electricity generation loss.',
+          'Identification of panels that may require cleaning.',
+          'Improved maintenance planning for large-scale solar farms.',
+        ],
+        solarMonitoringPreview: {
+          title: 'AI Solar Panel Monitoring',
+          disclaimer:
+            'Illustrative Concept Preview — Sample visual representation demonstrating camera-based solar monitoring and approximate loss estimation (not a live camera feed or real-world sensor telemetry).',
+          farmOverviewTitle: '1. Solar Farm Overview',
+          farmOverviewCaption: 'Camera-based visual inspection across solar farm panel arrays',
+          dustDetectionTitle: '2. Dust Detection Preview',
+          dustDetectionCaption:
+            'Illustrative panel surface view highlighting detected dust-affected region',
+          severityTitle: '3. Illustrative Dust Severity Categories',
+          severityLevels: ['Clean', 'Low', 'Moderate', 'High'],
+          efficiencyTitle: '4. Efficiency Impact (Estimated)',
+          efficiencyMetrics: [
+            { label: 'Estimated Efficiency Reduction', value: 'Illustrative Estimate' },
+            { label: 'Potential Power Generation Loss', value: 'Approximate View Only' },
+          ],
+          efficiencyNote:
+            'Values are strictly conceptual estimates; actual generation depends on panel specs, irradiance, temperature, and shading.',
+          notificationTitle: '5. Maintenance Notification (Sample)',
+          notificationMessage:
+            'Dust accumulation flagged on inspected panel region — candidate for cleaning prioritization.',
+        },
+        architectureHeading: 'Deep Learning-Based Solar Panel Dust Detection Architecture',
+        architectureNodes: [
+          {
+            type: 'chain',
+            layerLabel: 'CAMERA MONITORING LAYER',
+            accent: 'cyan',
+            steps: [
+              'Solar Farm',
+              'Camera-Based Solar Panel Monitoring',
+              'Captured Solar Panel Images',
+            ],
+          },
+          {
+            type: 'chain',
+            layerLabel: 'IMAGE PROCESSING LAYER',
+            accent: 'blue',
+            steps: [
+              'Image Input',
+              'Image Preprocessing',
+              'Processed Solar Panel Images',
+            ],
+          },
+          {
+            type: 'single',
+            layerLabel: 'DEEP LEARNING LAYER',
+            title: 'Deep Learning Model Experimentation',
+            subtitle: 'Exploratory Approaches Evaluated for Dust Detection',
+            accent: 'purple',
+            subItems: [
+              'CNN-Based Approach',
+              'YOLO-Based Detection',
+              'ResNet Experimentation',
+              'FaceNet Experimentation',
+            ],
+          },
+          {
+            type: 'chain',
+            layerLabel: 'DUST DETECTION LAYER',
+            accent: 'cyan',
+            steps: [
+              'Solar Panel Dust Detection',
+              'Dust-Affected Region Identification',
+              'Dust-Level Assessment',
+            ],
+          },
+          {
+            type: 'chain',
+            layerLabel: 'EFFICIENCY ESTIMATION LAYER',
+            accent: 'blue',
+            steps: [
+              'Solar Panel Efficiency Impact Estimation',
+              'Potential Efficiency Reduction',
+              'Approximate Power Generation Loss Estimation',
+            ],
+          },
+          {
+            type: 'single',
+            layerLabel: 'MONITORING AND NOTIFICATION LAYER',
+            title: 'Solar Panel Monitoring Output',
+            accent: 'purple',
+            subItems: [
+              'Dust Detection Status',
+              'Dust Severity',
+              'Estimated Efficiency Impact',
+              'Approximate Electricity Loss',
+              'Maintenance Notification',
+            ],
+          },
+        ],
       },
       repoUrl: 'https://github.com/Pradhap25',
       sortOrder: 3,

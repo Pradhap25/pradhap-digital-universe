@@ -189,6 +189,28 @@ export interface CaseStudyChatbotPreview {
   examples: CaseStudyChatbotExample[];
 }
 
+export interface CaseStudyDustLevel {
+  level: 'clean' | 'low' | 'moderate' | 'high';
+  label: string;
+  caption: string;
+}
+
+export interface CaseStudySolarMonitoringPreview {
+  title: string;
+  disclaimer: string;
+  farmOverviewTitle: string;
+  farmOverviewCaption: string;
+  dustDetectionTitle: string;
+  dustDetectionCaption: string;
+  severityTitle: string;
+  severityLevels: string[];
+  efficiencyTitle: string;
+  efficiencyMetrics: { label: string; value: string }[];
+  efficiencyNote: string;
+  notificationTitle: string;
+  notificationMessage: string;
+}
+
 export interface ProjectCaseStudy {
   shortDescription?: string;
   problemHeading?: string;
@@ -197,6 +219,7 @@ export interface ProjectCaseStudy {
   problemParagraphs?: string[];
   problemChallengesTitle?: string;
   problemChallenges?: string[];
+  dustComparisonLevels?: CaseStudyDustLevel[];
   whatIBuiltHeading?: string;
   whatIBuilt?: string;
   whatIBuiltParagraphs?: string[];
@@ -211,6 +234,7 @@ export interface ProjectCaseStudy {
   expectedBenefits?: string[];
   workflowAndOutcome?: string;
   chatbotPreview?: CaseStudyChatbotPreview;
+  solarMonitoringPreview?: CaseStudySolarMonitoringPreview;
   architectureHeading?: string;
   architectureSummary?: string;
   architectureDiagramUrl?: string;
