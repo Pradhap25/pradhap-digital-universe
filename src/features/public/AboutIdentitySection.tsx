@@ -43,7 +43,6 @@ function renderHighlightedBio(text: string) {
 interface ProfileJourneyStage {
   index: string;
   title: string;
-  eyebrowClass: string;
   lineClass: string;
   content: string;
 }
@@ -86,21 +85,18 @@ function splitBioIntoStages(bio: string): ProfileJourneyStage[] {
     {
       index: '01',
       title: 'Introduction',
-      eyebrowClass: 'text-cyan-300',
       lineClass: 'from-cyan-400/70 via-blue-500/40 to-transparent',
       content: stage1Sentences.join(' '),
     },
     {
       index: '02',
       title: 'Professional Journey',
-      eyebrowClass: 'text-blue-300',
       lineClass: 'from-blue-400/70 via-cyan-400/40 to-transparent',
       content: stage2Sentences.join(' '),
     },
     {
       index: '03',
       title: 'Achievements & Recognition',
-      eyebrowClass: 'text-purple-300',
       lineClass: 'from-purple-400/70 via-blue-400/40 to-transparent',
       content: stage3Sentences.join(' '),
     },
@@ -174,15 +170,7 @@ export function AboutIdentitySection({
                 ) : null}
 
                 <div>
-                  <p
-                    className={cn(
-                      'font-mono text-xs uppercase tracking-[0.22em]',
-                      stage.eyebrowClass,
-                    )}
-                  >
-                    Stage {stage.index} — {stage.title}
-                  </p>
-                  <h3 className="mt-2 text-xl font-semibold tracking-tight text-white sm:text-2xl">
+                  <h3 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
                     {stage.title}
                   </h3>
                   <div
