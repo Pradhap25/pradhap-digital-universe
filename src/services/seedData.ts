@@ -1081,7 +1081,7 @@ export const portfolioSeedData: PortfolioData = {
     {
       id: 'ach-uyir-hackathon',
       title: 'National Level Uyir Road Safety Hackathon – Best Idea Award',
-      awardLabel: 'Best Idea Award (₹10,000)',
+      awardLabel: 'Best Idea Award',
       issuer: 'National Level Uyir Road Safety Hackathon',
       achievedAt: 'February 2025',
       category: 'Hackathon',
@@ -1107,13 +1107,13 @@ export const portfolioSeedData: PortfolioData = {
     },
     {
       id: 'ach-technical-team-head',
-      title: 'Technical Team Head – Dhronar Silambam Academy',
+      title: 'Technical Team Head – Throne Ashrama Academy',
       awardLabel: 'Technical Leadership',
-      issuer: 'Dhronar Silambam Academy',
+      issuer: 'Throne Ashrama Academy',
       category: 'Technical Leadership',
       badgeType: 'leadership',
       description:
-        'Served as Technical Team Head at Dhronar Silambam Academy.',
+        'Technical leadership recognition as Technical Team Head at Throne Ashrama Academy.',
       sortOrder: 4,
       isFeatured: false,
       isPublished: true,
@@ -1121,11 +1121,12 @@ export const portfolioSeedData: PortfolioData = {
     {
       id: 'ach-project-team-leader',
       title: 'Project Team Leader – College Projects',
-      awardLabel: 'Project Leadership',
+      awardLabel: 'Leadership Experience',
       issuer: 'College Projects',
       category: 'Project Leadership',
       badgeType: 'leadership',
-      description: 'Team Leader across college engineering projects.',
+      description:
+        'Led and coordinated teams while working on college-level projects, contributing to team collaboration, task coordination, and project execution.',
       sortOrder: 5,
       isFeatured: false,
       isPublished: true,
