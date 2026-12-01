@@ -298,7 +298,7 @@ export interface AchievementItem {
   issuer: string;
   achievedAt?: string;
   category: string;
-  badgeType: 'trophy' | 'medal' | 'award';
+  badgeType: 'trophy' | 'medal' | 'award' | 'leadership';
   description: string;
   imageUrl?: string;
   proofUrl?: string;

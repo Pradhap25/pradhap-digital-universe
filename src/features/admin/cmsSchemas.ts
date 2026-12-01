@@ -316,6 +316,7 @@ export const CMS_SCHEMAS: Record<CmsCollectionKey, CmsSectionSchema> = {
           { value: 'trophy', label: 'Innovation Trophy' },
           { value: 'medal', label: 'Gold Medal' },
           { value: 'award', label: 'Hackathon Award' },
+          { value: 'leadership', label: 'Technical / Project Leadership' },
         ],
       },
       { key: 'description', label: 'Description', kind: 'textarea', required: true, colSpan2: true },
