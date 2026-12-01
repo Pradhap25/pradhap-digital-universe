@@ -321,15 +321,138 @@ export const portfolioSeedData: PortfolioData = {
         'Enabled real-time traffic enforcement workflows by integrating vehicle detection, license plate extraction, and automated violation logging for traffic authorities.',
       ],
       caseStudy: {
-        problemStatement: '',
-        problemImportance: '',
-        whatIBuilt: '',
-        featuresAndImplementation: [],
-        solutionOverview: '',
-        workflowAndOutcome: '',
-        architectureSummary: '',
-        architectureDiagramUrl: '',
-        architectureStages: [],
+        shortDescription:
+          'An AI-powered heavy vehicle detection and automatic fine system designed to control restricted vehicle entry during peak traffic hours.',
+        problemParagraphs: [
+          'During peak traffic hours, the movement of heavy vehicles on city roads and service roads can lead to traffic congestion, increased air pollution, and road safety risks.',
+          'Manually monitoring and controlling heavy vehicle entry during restricted hours is challenging.',
+          'A system is needed to automatically identify restricted heavy vehicles, capture their registration numbers, and support fine enforcement based on predefined time restrictions.',
+        ],
+        problemChallengesTitle: 'Key Challenges',
+        problemChallenges: [
+          'Traffic congestion during peak hours.',
+          'Increased air pollution.',
+          'Road safety risks.',
+          'Difficulty in manually monitoring heavy vehicle entry.',
+          'Challenges in enforcing restricted entry timings.',
+        ],
+        whatIBuilt:
+          'I developed an AI-powered Heavy Vehicle Detection and Automatic Fine System using YOLOv11.',
+        implementationGroups: [
+          {
+            title: '1. Custom YOLOv11 Model',
+            items: [
+              'Used a dataset containing 5,000+ labelled images.',
+              'Prepared and labelled the dataset for heavy vehicle detection.',
+              'Developed a customized YOLOv11-based detection model.',
+            ],
+          },
+          {
+            title: '2. Dual-Camera Setup',
+            items: [
+              'Camera 1: Detects heavy vehicles using the YOLOv11 model.',
+              'Camera 2: Captures vehicle registration numbers using ANPR (Automatic Number Plate Recognition).',
+            ],
+          },
+          {
+            title: '3. Configurable Time Restrictions',
+            items: [
+              'Configured restricted vehicle-entry time windows.',
+              'Example: Heavy vehicles are restricted from entering the monitored road between 8:00 AM and 10:00 AM.',
+              'The restriction timings can be configured based on the road and operational requirements.',
+            ],
+          },
+          {
+            title: '4. Fine Management',
+            items: [
+              'Automatic fine-generation process.',
+              'Manual fine-entry option when required.',
+            ],
+          },
+        ],
+        solutionOverview:
+          'The proposed system monitors vehicle movement and checks whether detected heavy vehicles enter restricted roads during predefined time periods.',
+        workflowSteps: [
+          {
+            step: 'Step 1 – Vehicle Detection',
+            title: 'Vehicle Detection',
+            description:
+              'Camera 1 captures the vehicle movement. The YOLOv11 model identifies whether the detected vehicle belongs to the heavy vehicle category.',
+          },
+          {
+            step: 'Step 2 – Time Restriction Validation',
+            title: 'Time Restriction Validation',
+            description: 'The system checks the configured road-entry restriction timings.',
+          },
+          {
+            step: 'Step 3 – Number Plate Recognition',
+            title: 'Number Plate Recognition',
+            description:
+              'If a heavy vehicle enters during a restricted period, Camera 2 captures its registration number through ANPR.',
+          },
+          {
+            step: 'Step 4 – Automatic Fine Process',
+            title: 'Automatic Fine Process',
+            description:
+              'After identifying the vehicle during the restricted period, the system initiates the automatic fine process.',
+          },
+          {
+            step: 'Step 5 – Manual Fine Option',
+            title: 'Manual Fine Option',
+            description: 'A manual fine-entry option is also available when required.',
+          },
+        ],
+        expectedBenefitsTitle: 'Expected Benefits',
+        expectedBenefits: [
+          'Reduces dependency on continuous manual monitoring.',
+          'Supports automated identification of restricted heavy vehicles.',
+          'Improves monitoring of peak-hour road restrictions.',
+          'Supports efficient traffic-rule enforcement.',
+        ],
+        architectureNodes: [
+          {
+            type: 'split',
+            title: 'Dual Camera Monitoring',
+            accent: 'cyan',
+            branches: [
+              { label: 'Camera 1 – Heavy Vehicle Detection', accent: 'cyan' },
+              { label: 'Camera 2 – ANPR Number Plate Capture', accent: 'blue' },
+            ],
+          },
+          {
+            type: 'single',
+            title: 'YOLOv11 Heavy Vehicle Detection',
+            subtitle: 'AI Detection Model',
+            accent: 'purple',
+          },
+          {
+            type: 'single',
+            title: 'Time Restriction Validation',
+            subtitle: 'Entry Window Check',
+            accent: 'blue',
+          },
+          {
+            type: 'single',
+            title: 'Restricted Entry Detected',
+            subtitle: 'Condition Verified',
+            accent: 'cyan',
+          },
+          {
+            type: 'single',
+            title: 'ANPR Number Plate Capture',
+            subtitle: 'Registration Recognition',
+            accent: 'blue',
+          },
+          {
+            type: 'split',
+            title: 'Fine Management',
+            accent: 'purple',
+            branches: [
+              { label: 'Automatic Fine Process', accent: 'cyan' },
+              { label: 'Manual Fine Entry', accent: 'purple' },
+            ],
+          },
+        ],
       },
       repoUrl: 'https://github.com/Pradhap25',
       sortOrder: 1,

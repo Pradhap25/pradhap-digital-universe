@@ -1,24 +1,23 @@
-import { AnimatePresence, motion } from 'framer-motion';
-import { useEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
+import { ArrowDown } from 'lucide-react';
+import { useState } from 'react';
 import { cn } from '@/components/ui/cn';
 import { useReducedMotionPref } from '@/hooks/useReducedMotionPref';
-import type { ProjectItem } from '@/types/portfolio';
+import type {
+  CaseStudyArchitectureNode,
+  ProjectItem,
+} from '@/types/portfolio';
 
 interface ProjectsWorldSectionProps {
   projects: ProjectItem[];
   onProjectChange?: (projectId: string) => void;
 }
 
-interface CaseStudyStageData {
-  index: string;
-  title: string;
-  accentClass: string;
-  lineClass: string;
-  paragraphs: string[];
-  bullets: string[];
-  diagramUrl?: string | null;
-  stages: string[];
-}
+const ACCENT_STYLES: Record<'cyan' | 'blue' | 'purple', string> = {
+  cyan: 'border-cyan-400/40 bg-cyan-500/10 text-cyan-200',
+  blue: 'border-blue-400/40 bg-blue-500/10 text-blue-200',
+  purple: 'border-purple-400/40 bg-purple-500/10 text-purple-200',
+};
 
 function cleanText(value?: string): string | null {
   const trimmed = value?.trim();
@@ -29,68 +28,87 @@ function cleanList(items?: string[]): string[] {
   return (items ?? []).map((item) => item.trim()).filter((item) => item.length > 0);
 }
 
-function buildCaseStudyStages(project: ProjectItem): CaseStudyStageData[] {
-  const cs = project.caseStudy;
+function ArchitectureFlowDiagram({
+  nodes,
+}: {
+  nodes: CaseStudyArchitectureNode[];
+}) {
+  return (
+    <div
+      aria-label="System Architecture Flowchart"
+      className="flex flex-col items-center py-2"
+    >
+      {nodes.map((node, idx) => {
+        const accent = node.accent ?? 'cyan';
+        const showConnectorAfter = idx < nodes.length - 1;
 
-  const problemParagraphs = [
-    cleanText(cs?.problemStatement),
-    cleanText(cs?.problemImportance),
-  ].filter((item): item is string => item !== null);
+        return (
+          <div key={`${idx}-${node.title}`} className="flex w-full flex-col items-center">
+            {node.type === 'single' ? (
+              <div
+                className={cn(
+                  'w-full max-w-md rounded-xl border px-4 py-3 text-center',
+                  ACCENT_STYLES[accent],
+                )}
+              >
+                <p className="text-sm font-semibold text-white">{node.title}</p>
+                {node.subtitle ? (
+                  <p className="mt-0.5 font-mono text-[11px] uppercase tracking-wider text-slate-300">
+                    {node.subtitle}
+                  </p>
+                ) : null}
+              </div>
+            ) : (
+              <div className="flex w-full max-w-2xl flex-col items-center">
+                <div
+                  className={cn(
+                    'w-full max-w-md rounded-xl border px-4 py-2.5 text-center',
+                    ACCENT_STYLES[accent],
+                  )}
+                >
+                  <p className="text-sm font-semibold text-white">{node.title}</p>
+                </div>
 
-  const builtParagraphs = [cleanText(cs?.whatIBuilt)].filter(
-    (item): item is string => item !== null,
+                {/* Top-to-bottom dual branch connectors */}
+                <div className="flex h-5 w-full max-w-md items-start justify-center" aria-hidden="true">
+                  <div className="h-2.5 w-px bg-slate-600" />
+                </div>
+                <div
+                  className="hidden h-px w-[52%] bg-gradient-to-r from-cyan-400/50 via-slate-600 to-purple-400/50 sm:block"
+                  aria-hidden="true"
+                />
+                <div className="grid w-full gap-3 pt-1 sm:grid-cols-2 sm:gap-4 sm:pt-0">
+                  {node.branches.map((branch) => {
+                    const branchAccent = branch.accent ?? accent;
+                    return (
+                      <div key={branch.label} className="flex flex-col items-center">
+                        <div className="hidden h-3 w-px bg-slate-600 sm:block" aria-hidden="true" />
+                        <div
+                          className={cn(
+                            'w-full rounded-xl border px-3.5 py-2.5 text-center text-xs font-medium sm:text-sm',
+                            ACCENT_STYLES[branchAccent],
+                          )}
+                        >
+                          {branch.label}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {showConnectorAfter ? (
+              <div className="flex flex-col items-center py-1.5 text-cyan-400/80" aria-hidden="true">
+                <div className="h-3 w-px bg-slate-600" />
+                <ArrowDown className="h-3.5 w-3.5" />
+              </div>
+            ) : null}
+          </div>
+        );
+      })}
+    </div>
   );
-  const builtBullets = cleanList(cs?.featuresAndImplementation);
-
-  const solutionParagraphs = [
-    cleanText(cs?.solutionOverview),
-    cleanText(cs?.workflowAndOutcome),
-  ].filter((item): item is string => item !== null);
-
-  const archSummary = cleanText(cs?.architectureSummary);
-  const archParagraphs = archSummary ? [archSummary] : [];
-  const archDiagramUrl = cleanText(cs?.architectureDiagramUrl);
-  const archStages = cleanList(cs?.architectureStages);
-
-  return [
-    {
-      index: '01',
-      title: 'Problem Statement',
-      accentClass: 'text-cyan-300',
-      lineClass: 'from-cyan-400/75 via-blue-500/40 to-transparent',
-      paragraphs: problemParagraphs,
-      bullets: [],
-      stages: [],
-    },
-    {
-      index: '02',
-      title: 'What I Built',
-      accentClass: 'text-blue-300',
-      lineClass: 'from-blue-400/75 via-cyan-400/40 to-transparent',
-      paragraphs: builtParagraphs,
-      bullets: builtBullets,
-      stages: [],
-    },
-    {
-      index: '03',
-      title: 'Solution',
-      accentClass: 'text-purple-300',
-      lineClass: 'from-purple-400/75 via-blue-400/40 to-transparent',
-      paragraphs: solutionParagraphs,
-      bullets: [],
-      stages: [],
-    },
-    {
-      index: '04',
-      title: 'System Architecture',
-      accentClass: 'text-cyan-300',
-      lineClass: 'from-cyan-400/75 via-purple-400/40 to-transparent',
-      paragraphs: archParagraphs,
-      bullets: [],
-      diagramUrl: archDiagramUrl,
-      stages: archStages,
-    },
-  ];
 }
 
 export function ProjectsWorldSection({
@@ -99,18 +117,9 @@ export function ProjectsWorldSection({
 }: ProjectsWorldSectionProps) {
   const reducedMotion = useReducedMotionPref();
   const [activeIndex, setActiveIndex] = useState(0);
-  const [activeStageIndex, setActiveStageIndex] = useState(0);
-  const readerRef = useRef<HTMLDivElement>(null);
 
   const safeIndex = projects.length > 0 ? Math.min(activeIndex, projects.length - 1) : 0;
   const activeProject = projects[safeIndex] ?? null;
-
-  useEffect(() => {
-    setActiveStageIndex(0);
-    if (readerRef.current) {
-      readerRef.current.scrollTo({ top: 0, behavior: 'auto' });
-    }
-  }, [activeProject?.id]);
 
   if (!activeProject) {
     return (
@@ -129,48 +138,55 @@ export function ProjectsWorldSection({
     );
   }
 
-  const stages = buildCaseStudyStages(activeProject);
+  const cs = activeProject.caseStudy;
+  const shortDescription = cleanText(cs?.shortDescription);
+
+  const problemParagraphs =
+    cleanList(cs?.problemParagraphs).length > 0
+      ? cleanList(cs?.problemParagraphs)
+      : [cleanText(cs?.problemStatement), cleanText(cs?.problemImportance)].filter(
+          (item): item is string => item !== null,
+        );
+  const problemChallengesTitle = cleanText(cs?.problemChallengesTitle);
+  const problemChallenges = cleanList(cs?.problemChallenges);
+
+  const whatIBuiltIntro = cleanText(cs?.whatIBuilt);
+  const implementationGroups = cs?.implementationGroups ?? [];
+  const legacyFeatures = cleanList(cs?.featuresAndImplementation);
+
+  const solutionOverview = cleanText(cs?.solutionOverview);
+  const workflowSteps = cs?.workflowSteps ?? [];
+  const expectedBenefitsTitle = cleanText(cs?.expectedBenefitsTitle);
+  const expectedBenefits = cleanList(cs?.expectedBenefits);
+  const workflowOutcome = cleanText(cs?.workflowAndOutcome);
+
+  const archSummary = cleanText(cs?.architectureSummary);
+  const archDiagramUrl = cleanText(cs?.architectureDiagramUrl);
+  const archStages = cleanList(cs?.architectureStages);
+  const archNodes = cs?.architectureNodes ?? [];
 
   const handleSelectProject = (idx: number, projectId: string) => {
     setActiveIndex(idx);
-    setActiveStageIndex(0);
-    if (readerRef.current) {
-      readerRef.current.scrollTo({ top: 0, behavior: 'auto' });
-    }
     onProjectChange?.(projectId);
-  };
 
-  const handleReaderScroll = () => {
-    const el = readerRef.current;
-    if (!el || el.clientHeight <= 0) return;
-    const nextStage = Math.min(
-      stages.length - 1,
-      Math.max(0, Math.round(el.scrollTop / el.clientHeight)),
-    );
-    if (nextStage !== activeStageIndex) {
-      setActiveStageIndex(nextStage);
+    const sectionEl = document.getElementById('projects');
+    if (sectionEl) {
+      sectionEl.scrollIntoView({
+        behavior: reducedMotion ? 'auto' : 'smooth',
+        block: 'start',
+      });
     }
-  };
-
-  const scrollToStage = (stageIdx: number) => {
-    const el = readerRef.current;
-    if (!el) return;
-    setActiveStageIndex(stageIdx);
-    el.scrollTo({
-      top: stageIdx * el.clientHeight,
-      behavior: reducedMotion ? 'auto' : 'smooth',
-    });
   };
 
   return (
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="snap-section relative mx-auto flex w-full max-w-7xl flex-col justify-center px-4 py-24 sm:px-6 lg:px-8"
+      className="snap-section relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8"
     >
-      <div className="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-12">
-        {/* LEFT COLUMN — Persistent Minimal Project Navigation */}
-        <aside className="lg:sticky lg:top-28 lg:col-span-4">
+      <div className="grid gap-6 lg:grid-cols-12 lg:gap-12">
+        {/* LEFT COLUMN — Sticky Minimal Project Navigation */}
+        <aside className="pt-24 pb-4 lg:sticky lg:top-0 lg:col-span-4 lg:flex lg:h-[100svh] lg:flex-col lg:justify-center lg:py-0">
           <p className="font-mono text-xs uppercase tracking-[0.24em] text-cyan-400">
             05 // Projects
           </p>
@@ -209,7 +225,7 @@ export function ProjectsWorldSection({
             })}
           </div>
 
-          {/* Desktop Persistent Sticky Navigation */}
+          {/* Desktop Sticky Navigation */}
           <nav
             role="tablist"
             aria-label="Project navigation"
@@ -238,150 +254,275 @@ export function ProjectsWorldSection({
           </nav>
         </aside>
 
-        {/* RIGHT COLUMN — Scroll-Driven Project Details */}
-        <div className="lg:col-span-8">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeProject.id}
-              initial={reducedMotion ? false : { opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reducedMotion ? undefined : { opacity: 0, y: -8 }}
-              transition={{ duration: 0.25, ease: 'easeOut' }}
-            >
-              {/* Project Title Header & Stage Indicator */}
-              <div className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-800/80 pb-4">
-                <h3 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
-                  {activeProject.title}
-                </h3>
+        {/* RIGHT COLUMN — Main-Page Scroll-Driven Sequential Stages (No Nested Scroll) */}
+        <div key={activeProject.id} className="lg:col-span-8">
+          {/* 01 — Problem Statement */}
+          <motion.article
+            initial={reducedMotion ? false : { opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.2 }}
+            transition={{ duration: 0.4, ease: 'easeOut' }}
+            className="flex min-h-[55svh] flex-col justify-center pt-4 pb-16 lg:min-h-[100svh] lg:py-24"
+          >
+            <div className="max-w-3xl">
+              <h3 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                {activeProject.title}
+              </h3>
 
+              {shortDescription ? (
+                <p className="mt-3 text-sm leading-relaxed text-blue-200/90 sm:text-base">
+                  {shortDescription}
+                </p>
+              ) : null}
+
+              <div className="mt-8 border-t border-slate-800/80 pt-6">
+                <p className="font-mono text-xs uppercase tracking-[0.22em] text-cyan-300">
+                  01 — Problem Statement
+                </p>
                 <div
-                  aria-label="Case study scroll stages"
-                  className="flex items-center gap-2 font-mono text-[11px]"
-                >
-                  {stages.map((stage, stageIdx) => {
-                    const isCurrent = stageIdx === activeStageIndex;
-                    return (
-                      <button
-                        key={stage.index}
-                        type="button"
-                        onClick={() => scrollToStage(stageIdx)}
-                        className={cn(
-                          'cursor-pointer rounded-md px-2 py-1 transition-colors',
-                          isCurrent
-                            ? 'bg-cyan-500/15 text-cyan-300'
-                            : 'text-slate-500 hover:text-slate-300',
-                        )}
-                      >
-                        {stage.index}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
+                  aria-hidden="true"
+                  className="mt-3 h-px w-24 bg-gradient-to-r from-cyan-400/75 via-blue-500/40 to-transparent"
+                />
 
-              {/* Scrollable Reading Container (reveals one case-study section sequentially) */}
-              <div
-                ref={readerRef}
-                onScroll={handleReaderScroll}
-                tabIndex={0}
-                aria-label={`${activeProject.title} case study sections`}
-                className="h-[52svh] snap-y snap-mandatory overflow-y-auto pr-2 focus:outline-none sm:h-[56svh] sm:pr-4 [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-cyan-400/25 [&::-webkit-scrollbar-track]:bg-transparent"
-              >
-                {stages.map((stage, stageIdx) => {
-                  const isActiveStage = stageIdx === activeStageIndex;
-                  const hasContent =
-                    stage.paragraphs.length > 0 ||
-                    stage.bullets.length > 0 ||
-                    Boolean(stage.diagramUrl) ||
-                    stage.stages.length > 0;
+                {problemParagraphs.length > 0 || problemChallenges.length > 0 ? (
+                  <div className="mt-5 space-y-4 text-sm leading-relaxed text-slate-300 sm:text-base sm:leading-7">
+                    {problemParagraphs.map((paragraph) => (
+                      <p key={paragraph}>{paragraph}</p>
+                    ))}
 
-                  return (
-                    <motion.article
-                      key={`${activeProject.id}-${stage.index}`}
-                      animate={
-                        reducedMotion
-                          ? undefined
-                          : {
-                              opacity: isActiveStage ? 1 : 0.25,
-                              y: isActiveStage ? 0 : 12,
-                            }
-                      }
-                      transition={{ duration: 0.35, ease: 'easeOut' }}
-                      className="flex min-h-[52svh] snap-start flex-col justify-center py-8 sm:min-h-[56svh]"
-                    >
-                      <div className="max-w-2xl">
-                        <p
-                          className={cn(
-                            'font-mono text-xs uppercase tracking-[0.22em]',
-                            stage.accentClass,
-                          )}
-                        >
-                          {stage.index} — {stage.title}
-                        </p>
-                        <h4 className="mt-2.5 text-xl font-semibold tracking-tight text-white sm:text-2xl">
-                          {stage.title}
-                        </h4>
-                        <div
-                          aria-hidden="true"
-                          className={cn('mt-3 h-px w-24 bg-gradient-to-r', stage.lineClass)}
-                        />
-
-                        {/* Empty reading space until actual content is provided */}
-                        <div className="mt-6 min-h-[11rem]">
-                          {hasContent ? (
-                            <div className="space-y-4 text-sm leading-relaxed text-slate-300 sm:text-base sm:leading-7">
-                              {stage.diagramUrl ? (
-                                <div className="overflow-hidden rounded-xl border border-slate-800/80 bg-slate-950/60">
-                                  <img
-                                    src={stage.diagramUrl}
-                                    alt={`${activeProject.title} architecture diagram`}
-                                    onError={(e) => {
-                                      e.currentTarget.style.display = 'none';
-                                    }}
-                                    className="max-h-64 w-full object-contain"
-                                  />
-                                </div>
-                              ) : null}
-
-                              {stage.stages.length > 0 ? (
-                                <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-200">
-                                  {stage.stages.map((item, idx) => (
-                                    <span key={item} className="inline-flex items-center gap-2">
-                                      <span className="border-b border-cyan-400/35 pb-0.5">
-                                        {item}
-                                      </span>
-                                      {idx < stage.stages.length - 1 ? (
-                                        <span className="text-cyan-400">&rarr;</span>
-                                      ) : null}
-                                    </span>
-                                  ))}
-                                </div>
-                              ) : null}
-
-                              {stage.paragraphs.map((text) => (
-                                <p key={text}>{text}</p>
-                              ))}
-
-                              {stage.bullets.length > 0 ? (
-                                <ul className="space-y-2.5 pt-1">
-                                  {stage.bullets.map((bullet) => (
-                                    <li key={bullet} className="flex items-start gap-2.5">
-                                      <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400" />
-                                      <span>{bullet}</span>
-                                    </li>
-                                  ))}
-                                </ul>
-                              ) : null}
-                            </div>
-                          ) : null}
-                        </div>
+                    {problemChallenges.length > 0 ? (
+                      <div className="pt-2">
+                        {problemChallengesTitle ? (
+                          <p className="mb-2.5 font-mono text-xs uppercase tracking-[0.18em] text-cyan-300">
+                            {problemChallengesTitle}
+                          </p>
+                        ) : null}
+                        <ul className="space-y-2">
+                          {problemChallenges.map((challenge) => (
+                            <li key={challenge} className="flex items-start gap-2.5">
+                              <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400" />
+                              <span>{challenge}</span>
+                            </li>
+                          ))}
+                        </ul>
                       </div>
-                    </motion.article>
-                  );
-                })}
+                    ) : null}
+                  </div>
+                ) : (
+                  <div className="mt-6 min-h-[8rem]" />
+                )}
               </div>
-            </motion.div>
-          </AnimatePresence>
+            </div>
+          </motion.article>
+
+          {/* 02 — What I Built */}
+          <motion.article
+            initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.2 }}
+            transition={{ duration: 0.45, ease: 'easeOut' }}
+            className="flex min-h-[75svh] snap-start flex-col justify-center py-16 sm:min-h-[82svh] lg:min-h-[100svh] lg:py-24"
+          >
+            <div className="max-w-3xl">
+              <p className="font-mono text-xs uppercase tracking-[0.22em] text-blue-300">
+                02 — What I Built
+              </p>
+              <div
+                aria-hidden="true"
+                className="mt-3 h-px w-24 bg-gradient-to-r from-blue-400/75 via-cyan-400/40 to-transparent"
+              />
+
+              {whatIBuiltIntro || implementationGroups.length > 0 || legacyFeatures.length > 0 ? (
+                <div className="mt-5 space-y-6">
+                  {whatIBuiltIntro ? (
+                    <p className="text-sm leading-relaxed text-slate-200 sm:text-base sm:leading-7">
+                      {whatIBuiltIntro}
+                    </p>
+                  ) : null}
+
+                  {implementationGroups.length > 0 ? (
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      {implementationGroups.map((group) => (
+                        <div
+                          key={group.title}
+                          className="rounded-xl border border-slate-800/90 bg-slate-950/60 p-4 backdrop-blur-sm"
+                        >
+                          <h4 className="text-sm font-semibold text-cyan-200">
+                            {group.title}
+                          </h4>
+                          <ul className="mt-2.5 space-y-2 text-xs leading-relaxed text-slate-300 sm:text-sm">
+                            {group.items.map((item) => (
+                              <li key={item} className="flex items-start gap-2">
+                                <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-blue-400" />
+                                <span>{item}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  ) : null}
+
+                  {legacyFeatures.length > 0 ? (
+                    <ul className="space-y-2 text-sm text-slate-300">
+                      {legacyFeatures.map((item) => (
+                        <li key={item} className="flex items-start gap-2.5">
+                          <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-400" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </div>
+              ) : (
+                <div className="mt-6 min-h-[10rem]" />
+              )}
+            </div>
+          </motion.article>
+
+          {/* 03 — Solution */}
+          <motion.article
+            initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.2 }}
+            transition={{ duration: 0.45, ease: 'easeOut' }}
+            className="flex min-h-[75svh] snap-start flex-col justify-center py-16 sm:min-h-[82svh] lg:min-h-[100svh] lg:py-24"
+          >
+            <div className="max-w-3xl">
+              <p className="font-mono text-xs uppercase tracking-[0.22em] text-purple-300">
+                03 — Solution
+              </p>
+              <div
+                aria-hidden="true"
+                className="mt-3 h-px w-24 bg-gradient-to-r from-purple-400/75 via-blue-400/40 to-transparent"
+              />
+
+              {solutionOverview ||
+              workflowSteps.length > 0 ||
+              expectedBenefits.length > 0 ||
+              workflowOutcome ? (
+                <div className="mt-5 space-y-6">
+                  {solutionOverview ? (
+                    <p className="text-sm leading-relaxed text-slate-200 sm:text-base sm:leading-7">
+                      {solutionOverview}
+                    </p>
+                  ) : null}
+
+                  {workflowSteps.length > 0 ? (
+                    <div className="space-y-3">
+                      <p className="font-mono text-xs uppercase tracking-[0.18em] text-purple-300">
+                        System Workflow
+                      </p>
+                      <div className="space-y-2.5">
+                        {workflowSteps.map((step) => (
+                          <div
+                            key={step.step}
+                            className="border-l-2 border-purple-400/45 bg-slate-950/45 py-2.5 pl-4 pr-3"
+                          >
+                            <p className="text-xs font-semibold text-purple-200 sm:text-sm">
+                              {step.step}
+                            </p>
+                            <p className="mt-1 text-xs leading-relaxed text-slate-300 sm:text-sm">
+                              {step.description}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ) : null}
+
+                  {expectedBenefits.length > 0 ? (
+                    <div>
+                      {expectedBenefitsTitle ? (
+                        <p className="mb-2.5 font-mono text-xs uppercase tracking-[0.18em] text-cyan-300">
+                          {expectedBenefitsTitle}
+                        </p>
+                      ) : null}
+                      <ul className="space-y-2 text-sm text-slate-300">
+                        {expectedBenefits.map((benefit) => (
+                          <li key={benefit} className="flex items-start gap-2.5">
+                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-purple-400" />
+                            <span>{benefit}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ) : null}
+
+                  {workflowOutcome ? (
+                    <p className="text-sm leading-relaxed text-slate-300 sm:text-base">
+                      {workflowOutcome}
+                    </p>
+                  ) : null}
+                </div>
+              ) : (
+                <div className="mt-6 min-h-[10rem]" />
+              )}
+            </div>
+          </motion.article>
+
+          {/* 04 — System Architecture */}
+          <motion.article
+            initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.2 }}
+            transition={{ duration: 0.45, ease: 'easeOut' }}
+            className="flex min-h-[75svh] snap-start flex-col justify-center py-16 sm:min-h-[82svh] lg:min-h-[100svh] lg:py-24"
+          >
+            <div className="max-w-3xl">
+              <p className="font-mono text-xs uppercase tracking-[0.22em] text-cyan-300">
+                04 — System Architecture
+              </p>
+              <div
+                aria-hidden="true"
+                className="mt-3 h-px w-24 bg-gradient-to-r from-cyan-400/75 via-purple-400/40 to-transparent"
+              />
+
+              {archNodes.length > 0 || archDiagramUrl || archStages.length > 0 || archSummary ? (
+                <div className="mt-6 space-y-5">
+                  {archNodes.length > 0 ? (
+                    <div className="rounded-2xl border border-slate-800/85 bg-slate-950/60 p-4 sm:p-6">
+                      <ArchitectureFlowDiagram nodes={archNodes} />
+                    </div>
+                  ) : null}
+
+                  {archDiagramUrl ? (
+                    <div className="overflow-hidden rounded-xl border border-slate-800/80 bg-slate-950/60">
+                      <img
+                        src={archDiagramUrl}
+                        alt={`${activeProject.title} architecture diagram`}
+                        onError={(e) => {
+                          e.currentTarget.style.display = 'none';
+                        }}
+                        className="max-h-72 w-full object-contain"
+                      />
+                    </div>
+                  ) : null}
+
+                  {archStages.length > 0 ? (
+                    <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-200">
+                      {archStages.map((item, idx) => (
+                        <span key={item} className="inline-flex items-center gap-2">
+                          <span className="border-b border-cyan-400/35 pb-0.5">{item}</span>
+                          {idx < archStages.length - 1 ? (
+                            <span className="text-cyan-400">&rarr;</span>
+                          ) : null}
+                        </span>
+                      ))}
+                    </div>
+                  ) : null}
+
+                  {archSummary ? (
+                    <p className="text-sm leading-relaxed text-slate-300 sm:text-base">
+                      {archSummary}
+                    </p>
+                  ) : null}
+                </div>
+              ) : (
+                <div className="mt-6 min-h-[10rem]" />
+              )}
+            </div>
+          </motion.article>
         </div>
       </div>
     </section>

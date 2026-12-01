@@ -134,16 +134,55 @@ export interface InterestGroup {
   isPublished: boolean;
 }
 
+export interface CaseStudyFeatureGroup {
+  title: string;
+  items: string[];
+}
+
+export interface CaseStudyWorkflowStep {
+  step: string;
+  title: string;
+  description: string;
+}
+
+export interface CaseStudyArchitectureBranch {
+  label: string;
+  accent?: 'cyan' | 'blue' | 'purple';
+}
+
+export type CaseStudyArchitectureNode =
+  | {
+      type: 'single';
+      title: string;
+      subtitle?: string;
+      accent?: 'cyan' | 'blue' | 'purple';
+    }
+  | {
+      type: 'split';
+      title: string;
+      branches: CaseStudyArchitectureBranch[];
+      accent?: 'cyan' | 'blue' | 'purple';
+    };
+
 export interface ProjectCaseStudy {
+  shortDescription?: string;
   problemStatement?: string;
   problemImportance?: string;
+  problemParagraphs?: string[];
+  problemChallengesTitle?: string;
+  problemChallenges?: string[];
   whatIBuilt?: string;
+  implementationGroups?: CaseStudyFeatureGroup[];
   featuresAndImplementation?: string[];
   solutionOverview?: string;
+  workflowSteps?: CaseStudyWorkflowStep[];
+  expectedBenefitsTitle?: string;
+  expectedBenefits?: string[];
   workflowAndOutcome?: string;
   architectureSummary?: string;
   architectureDiagramUrl?: string;
   architectureStages?: string[];
+  architectureNodes?: CaseStudyArchitectureNode[];
 }
 
 export interface ProjectItem {
