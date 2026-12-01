@@ -21,17 +21,17 @@ interface UniverseSceneProps {
 }
 
 const SECTION_LIGHTS: Record<PortfolioSectionId, { primary: string; secondary: string }> = {
-  identity: { primary: '#22d3ee', secondary: '#a855f7' },
-  about: { primary: '#38bdf8', secondary: '#818cf8' },
-  education: { primary: '#3b82f6', secondary: '#fbbf24' },
-  experience: { primary: '#3b82f6', secondary: '#22d3ee' },
-  skills: { primary: '#06b6d4', secondary: '#6366f1' },
-  interests: { primary: '#a855f7', secondary: '#22d3ee' },
-  projects: { primary: '#2dd4bf', secondary: '#3b82f6' },
-  achievements: { primary: '#fbbf24', secondary: '#a855f7' },
-  certifications: { primary: '#22d3ee', secondary: '#3b82f6' },
-  research: { primary: '#c084fc', secondary: '#22d3ee' },
-  contact: { primary: '#22d3ee', secondary: '#3b82f6' },
+  identity: { primary: '#F000D0', secondary: '#FFD700' },
+  about: { primary: '#C77DFF', secondary: '#D000B5' },
+  education: { primary: '#FFD700', secondary: '#650078' },
+  experience: { primary: '#D000B5', secondary: '#FFD700' },
+  skills: { primary: '#F000D0', secondary: '#FFD700' },
+  interests: { primary: '#C77DFF', secondary: '#FF4DE1' },
+  projects: { primary: '#D000B5', secondary: '#C77DFF' },
+  achievements: { primary: '#FFD700', secondary: '#D000B5' },
+  certifications: { primary: '#C77DFF', secondary: '#FFD700' },
+  research: { primary: '#FF4DE1', secondary: '#650078' },
+  contact: { primary: '#F000D0', secondary: '#FFD700' },
 };
 
 export function UniverseScene({
@@ -42,8 +42,8 @@ export function UniverseScene({
 }: UniverseSceneProps) {
   const primaryLightRef = useRef<PointLight>(null);
   const secondaryLightRef = useRef<PointLight>(null);
-  const targetPrimary = useMemo(() => new Color('#22d3ee'), []);
-  const targetSecondary = useMemo(() => new Color('#a855f7'), []);
+  const targetPrimary = useMemo(() => new Color('#F000D0'), []);
+  const targetSecondary = useMemo(() => new Color('#FFD700'), []);
 
   useFrame((_state, delta) => {
     const palette = SECTION_LIGHTS[visualState.activeSection] ?? SECTION_LIGHTS.identity;
@@ -75,9 +75,9 @@ export function UniverseScene({
   return (
     <>
       <ambientLight intensity={0.45} />
-      <pointLight ref={primaryLightRef} position={[4.5, 4, 5]} intensity={28} color="#22d3ee" />
-      <pointLight ref={secondaryLightRef} position={[-4.5, -3.5, 3]} intensity={20} color="#a855f7" />
-      <directionalLight position={[0, 6, 3]} intensity={1.4} color="#e2e8f0" />
+      <pointLight ref={primaryLightRef} position={[4.5, 4, 5]} intensity={28} color="#F000D0" />
+      <pointLight ref={secondaryLightRef} position={[-4.5, -3.5, 3]} intensity={20} color="#FFD700" />
+      <directionalLight position={[0, 6, 3]} intensity={1.35} color="#FFF8FF" />
 
       {/* Section-Specific 3D Environments inside One Shared Canvas */}
       <HeroCoreGroup
@@ -112,8 +112,8 @@ export function UniverseScene({
           scale={[12, 7, 5]}
           size={isHeroActive ? 1.15 : 1.4}
           speed={reducedMotion ? 0 : isHeroActive ? 0.08 : 0.16}
-          opacity={isHeroActive ? 0.24 : 0.38}
-          color="#67e8f9"
+          opacity={isHeroActive ? 0.22 : 0.34}
+          color="#FFD700"
         />
       ) : null}
     </>

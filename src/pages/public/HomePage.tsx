@@ -97,7 +97,7 @@ export function HomePage() {
         <div
           role="status"
           aria-live="polite"
-          className="mx-auto mb-4 max-w-7xl px-4 font-mono text-xs text-cyan-300/80 sm:px-6 lg:px-8"
+          className="mx-auto mb-4 max-w-7xl px-4 font-mono text-xs text-[#FFE58A]/90 sm:px-6 lg:px-8"
         >
           Syncing dynamic portfolio data...
         </div>

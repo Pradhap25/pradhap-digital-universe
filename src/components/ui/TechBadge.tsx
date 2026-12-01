@@ -2,18 +2,20 @@ import { cn } from './cn';
 
 interface TechBadgeProps {
   label: string;
-  tone?: 'cyan' | 'blue' | 'purple' | 'slate';
+  tone?: 'magenta' | 'purple' | 'gold' | 'cyan' | 'blue' | 'slate';
   className?: string;
 }
 
 const TONE_MAP: Record<NonNullable<TechBadgeProps['tone']>, string> = {
-  cyan: 'border-cyan-400/30 bg-cyan-500/10 text-cyan-200',
-  blue: 'border-blue-400/30 bg-blue-500/10 text-blue-200',
-  purple: 'border-purple-400/30 bg-purple-500/10 text-purple-200',
-  slate: 'border-slate-700 bg-slate-800/70 text-slate-200',
+  magenta: 'border-[#D000B5]/45 bg-[#D000B5]/12 text-[#FF4DE1]',
+  purple: 'border-[#C77DFF]/40 bg-[#650078]/25 text-[#FFF8FF]',
+  gold: 'border-[#FFD700]/45 bg-[#A67C00]/20 text-[#FFE58A]',
+  cyan: 'border-[#D000B5]/40 bg-[#31003F]/55 text-[#FFF8FF]',
+  blue: 'border-[#C77DFF]/40 bg-[#24102D]/85 text-[#D3C5D8]',
+  slate: 'border-[#4B2458] bg-[#190D22]/85 text-[#D3C5D8]',
 };
 
-export function TechBadge({ label, tone = 'cyan', className }: TechBadgeProps) {
+export function TechBadge({ label, tone = 'purple', className }: TechBadgeProps) {
   return (
     <span
       className={cn(

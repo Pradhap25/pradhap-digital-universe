@@ -1107,13 +1107,13 @@ export const portfolioSeedData: PortfolioData = {
     },
     {
       id: 'ach-technical-team-head',
-      title: 'Technical Team Head – Throne Ashrama Academy',
+      title: 'Technical Team Head – Dhronar Silambam Academy',
       awardLabel: 'Technical Leadership',
-      issuer: 'Throne Ashrama Academy',
+      issuer: 'Dhronar Silambam Academy',
       category: 'Technical Leadership',
       badgeType: 'leadership',
       description:
-        'Technical leadership recognition as Technical Team Head at Throne Ashrama Academy.',
+        'Technical leadership recognition as Technical Team Head at Dhronar Silambam Academy.',
       sortOrder: 4,
       isFeatured: false,
       isPublished: true,

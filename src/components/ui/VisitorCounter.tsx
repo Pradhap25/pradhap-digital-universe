@@ -23,17 +23,17 @@ export function VisitorCounter() {
           initial={reducedMotion ? false : { opacity: 0, y: -6 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35, ease: 'easeOut' }}
-          className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full border border-cyan-400/22 bg-[#050a1b]/75 px-3 py-1 font-mono text-[11px] tracking-wide text-slate-200 shadow-[0_10px_28px_-10px_rgba(2,6,23,0.9),0_0_20px_-8px_rgba(34,211,238,0.28)] backdrop-blur-xl sm:gap-2 sm:px-3.5 sm:py-1.5 sm:text-xs"
+          className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full border border-[#4B2458] bg-[#16091D]/85 px-3 py-1 font-mono text-[11px] tracking-wide text-[#D3C5D8] shadow-[0_10px_28px_-10px_rgba(11,6,16,0.95),0_0_20px_-8px_rgba(208,0,181,0.3)] backdrop-blur-xl sm:gap-2 sm:px-3.5 sm:py-1.5 sm:text-xs"
         >
-          <Eye className="h-3.5 w-3.5 shrink-0 text-cyan-400" aria-hidden="true" />
-          <span className="text-slate-400">Total Visits:</span>
+          <Eye className="h-3.5 w-3.5 shrink-0 text-[#FFD700]" aria-hidden="true" />
+          <span className="text-[#A995B2]">Total Visits:</span>
           {status === 'loading' || totalVisits === null ? (
             <span
-              className="inline-block h-3 w-10 animate-pulse rounded bg-cyan-400/20 motion-reduce:animate-none"
+              className="inline-block h-3 w-10 animate-pulse rounded bg-[#D000B5]/25 motion-reduce:animate-none"
               aria-label="Loading visit count"
             />
           ) : (
-            <span className="font-semibold tabular-nums text-cyan-300">
+            <span className="font-semibold tabular-nums text-[#FFE58A]">
               {NUMBER_FORMATTER.format(totalVisits)}
             </span>
           )}

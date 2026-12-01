@@ -31,11 +31,11 @@ const UNIVERSE_NODES: readonly NavNode[] = [
   { id: 'identity', label: 'Home', shortLabel: 'Home', code: '01', icon: Sparkles },
   { id: 'about', label: 'About Me', shortLabel: 'About', code: '02', icon: User },
   { id: 'education', label: 'Education', shortLabel: 'Edu', code: '03', icon: GraduationCap },
-  { id: 'experience', label: 'Experience', shortLabel: 'Exp', code: '04', icon: Briefcase },
+  { id: 'experience', label: 'Career Journey', shortLabel: 'Career', code: '04', icon: Briefcase },
   { id: 'projects', label: 'Projects', shortLabel: 'Projects', code: '05', icon: Layers },
   { id: 'research', label: 'Research', shortLabel: 'Research', code: '06', icon: FlaskConical },
   { id: 'achievements', label: 'Achievements', shortLabel: 'Awards', code: '07', icon: Award },
-  { id: 'skills', label: 'Technical Skills', shortLabel: 'Skills', code: '08', icon: Cpu },
+  { id: 'skills', label: 'Skills', shortLabel: 'Skills', code: '08', icon: Cpu },
   { id: 'contact', label: 'Contact', shortLabel: 'Contact', code: '09', icon: Mail },
 ];
 
@@ -76,13 +76,13 @@ export function UniverseNav({
     <>
       {/* Top Floating Telemetry Header */}
       <header className="pointer-events-none fixed inset-x-0 top-0 z-40 px-4 pt-3 sm:px-6 sm:pt-4">
-        <div className="pointer-events-auto mx-auto flex max-w-7xl items-center justify-between gap-3 rounded-2xl border border-cyan-400/18 bg-[#050a1b]/75 px-4 py-2.5 backdrop-blur-xl shadow-lg shadow-slate-950/60">
+        <div className="pointer-events-auto mx-auto flex max-w-7xl items-center justify-between gap-3 rounded-2xl border border-[#4B2458] bg-[#16091D]/85 px-4 py-2.5 backdrop-blur-xl shadow-[0_14px_34px_-12px_rgba(11,6,16,0.95)]">
           <button
             type="button"
             onClick={() => jumpToSection('identity')}
             className="inline-flex cursor-pointer items-center gap-2.5 text-left"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-cyan-400/35 bg-cyan-500/10 text-cyan-300">
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#FFD700]/45 bg-[#31003F]/80 text-[#FFD700]">
               <Sparkles className="h-4 w-4" aria-hidden="true" />
             </span>
             <span>
@@ -93,27 +93,27 @@ export function UniverseNav({
           </button>
 
           <div className="hidden items-center gap-3 md:flex">
-            <span className="rounded-full border border-slate-700/80 bg-slate-900/80 px-3 py-1 font-mono text-[11px] uppercase tracking-widest text-cyan-300">
+            <span className="rounded-full border border-[#4B2458] bg-[#24102D]/85 px-3 py-1 font-mono text-[11px] uppercase tracking-widest text-[#FFE58A]">
               {activeNode.code} // {activeNode.label}
             </span>
             <Link
               to="/admin"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-purple-400/30 bg-purple-500/10 px-3 py-1.5 font-mono text-xs text-purple-200 transition-colors hover:border-purple-400/60 hover:bg-purple-500/20"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#D000B5]/40 bg-[#650078]/25 px-3 py-1.5 font-mono text-xs text-[#FFF8FF] transition-colors hover:border-[#FFD700]/65 hover:text-[#FFE58A]"
             >
-              <Shield className="h-3.5 w-3.5" aria-hidden="true" />
+              <Shield className="h-3.5 w-3.5 text-[#FFD700]" aria-hidden="true" />
               <span>Admin</span>
             </Link>
           </div>
 
           <button
             type="button"
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-700/80 bg-slate-900/70 px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-cyan-400/40 md:hidden"
+            className="inline-flex items-center gap-2 rounded-xl border border-[#4B2458] bg-[#190D22]/85 px-3 py-1.5 text-xs font-medium text-[#FFF8FF] hover:border-[#FFD700]/55 md:hidden"
             aria-expanded={mobileOpen}
             aria-controls="mobile-universe-nav"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             onClick={() => setMobileOpen((prev) => !prev)}
           >
-            <span className="font-mono text-cyan-300">{activeNode.code}</span>
+            <span className="font-mono text-[#FFD700]">{activeNode.code}</span>
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
         </div>
@@ -122,7 +122,7 @@ export function UniverseNav({
         <div className="mx-auto mt-1 max-w-7xl overflow-hidden rounded-full px-2">
           <motion.div
             style={{ scaleX: smoothProgress, transformOrigin: '0% 50%' }}
-            className="h-[2px] w-full rounded-full bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500"
+            className="h-[2px] w-full rounded-full bg-gradient-to-r from-[#A67C00] via-[#FFD700] to-[#F000D0]"
           />
         </div>
       </header>
@@ -147,11 +147,17 @@ export function UniverseNav({
                   className={cn(
                     'flex items-center gap-2 rounded-xl border px-3 py-2 text-left text-xs font-medium transition-colors',
                     isActive
-                      ? 'border-cyan-400/50 bg-cyan-500/15 text-cyan-200'
-                      : 'border-slate-800 bg-slate-900/60 text-slate-300 hover:border-slate-700 hover:text-white',
+                      ? 'border-[#FFD700]/55 bg-[#D000B5]/20 text-[#FFE58A]'
+                      : 'border-[#4B2458] bg-[#190D22]/80 text-[#D3C5D8] hover:border-[#F000D0]/50 hover:text-[#FFF8FF]',
                   )}
                 >
-                  <Icon className="h-3.5 w-3.5 shrink-0 text-cyan-300" aria-hidden="true" />
+                  <Icon
+                    className={cn(
+                      'h-3.5 w-3.5 shrink-0',
+                      isActive ? 'text-[#FFD700]' : 'text-[#C77DFF]',
+                    )}
+                    aria-hidden="true"
+                  />
                   <span>{node.label}</span>
                 </button>
               );
@@ -160,9 +166,9 @@ export function UniverseNav({
           <Link
             to="/admin"
             onClick={() => setMobileOpen(false)}
-            className="mt-3 flex items-center justify-center gap-2 rounded-xl border border-purple-400/30 bg-purple-500/10 px-3 py-2 font-mono text-xs text-purple-200"
+            className="mt-3 flex items-center justify-center gap-2 rounded-xl border border-[#D000B5]/40 bg-[#650078]/30 px-3 py-2 font-mono text-xs text-[#FFF8FF]"
           >
-            <Shield className="h-3.5 w-3.5" aria-hidden="true" />
+            <Shield className="h-3.5 w-3.5 text-[#FFD700]" aria-hidden="true" />
             <span>Admin Portal</span>
           </Link>
         </nav>
@@ -187,20 +193,24 @@ export function UniverseNav({
                 aria-current={isActive ? 'location' : undefined}
                 className={cn(
                   'group relative flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-xl px-2 py-2 text-[11px] font-medium transition-colors xl:px-2.5 xl:text-xs',
-                  isActive ? 'text-white' : 'text-slate-300 hover:text-cyan-200',
+                  isActive
+                    ? 'text-[#FFF8FF]'
+                    : 'text-[#D3C5D8] hover:text-[#FFE58A]',
                 )}
               >
                 {isActive ? (
                   <motion.span
                     layoutId="universe-dock-active"
                     transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                    className="absolute inset-0 -z-10 rounded-xl border border-cyan-400/45 bg-gradient-to-r from-cyan-500/20 via-blue-500/20 to-purple-500/20 shadow-[0_0_20px_rgba(34,211,238,0.22)]"
+                    className="bg-gradient-royal absolute inset-0 -z-10 rounded-xl border border-[#FFD700]/45 shadow-[0_0_22px_rgba(208,0,181,0.34)]"
                   />
                 ) : null}
                 <Icon
                   className={cn(
                     'h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:scale-110',
-                    isActive ? 'text-cyan-300' : 'text-slate-400 group-hover:text-cyan-300',
+                    isActive
+                      ? 'text-[#FFD700]'
+                      : 'text-[#A995B2] group-hover:text-[#FFD700]',
                   )}
                   aria-hidden="true"
                 />

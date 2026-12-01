@@ -20,7 +20,7 @@ export function BrandMonolith({
   rotation = [0, 0, 0],
   width = 2.4,
   height = 0.95,
-  frameColor = '#22d3ee',
+  frameColor = '#D000B5',
   plateBackground = null,
 }: BrandMonolithProps) {
   const texture = useSvgTexture(logoUrl, {
@@ -40,7 +40,7 @@ export function BrandMonolith({
       <mesh position={[0, 0, -0.05]}>
         <boxGeometry args={[width + 0.14, height + 0.14, 0.08]} />
         <meshStandardMaterial
-          color="#0a1226"
+          color="#190D22"
           emissive={frameColor}
           emissiveIntensity={0.22}
           metalness={0.85}

@@ -24,7 +24,8 @@ export function HeroSection({ profile }: HeroSectionProps) {
   const leetcodeHref =
     profile.leetcodeUrl?.trim() || 'https://leetcode.com/u/M_Lalpradhap/';
   const linkedinHref =
-    profile.linkedinUrl?.trim() || 'https://www.linkedin.com/in/m-lal-pradhap-544432255/';
+    profile.linkedinUrl?.trim() ||
+    'https://www.linkedin.com/in/m-lal-pradhap-544432255/';
 
   return (
     <section
@@ -42,9 +43,9 @@ export function HeroSection({ profile }: HeroSectionProps) {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-cyan-400/30 bg-slate-950/70 px-4 py-1.5 text-xs font-medium text-cyan-200 backdrop-blur-md"
+            className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-[#4B2458] bg-[#190D22]/85 px-4 py-1.5 text-xs font-medium text-[#FFE58A] backdrop-blur-md shadow-[0_0_24px_-10px_rgba(208,0,181,0.35)]"
           >
-            <span className="h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_10px_#22d3ee]" />
+            <span className="h-2 w-2 rounded-full bg-[#FFD700] shadow-[0_0_10px_#FFD700]" />
             <span>{profile.availabilityStatus}</span>
           </motion.div>
 
@@ -52,7 +53,7 @@ export function HeroSection({ profile }: HeroSectionProps) {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.06 }}
-            className="font-mono text-xs uppercase tracking-[0.26em] text-blue-300 sm:text-sm"
+            className="font-mono text-xs uppercase tracking-[0.26em] text-[#C77DFF] sm:text-sm"
           >
             {profile.fullName} &bull; {profile.location}
           </motion.p>
@@ -62,9 +63,11 @@ export function HeroSection({ profile }: HeroSectionProps) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.12 }}
-            className="mt-4 text-4xl font-bold tracking-tight text-white sm:text-6xl lg:text-7xl lg:leading-[1.06]"
+            className="mt-4 text-4xl font-bold tracking-tight text-[#FFF8FF] sm:text-6xl lg:text-7xl lg:leading-[1.06]"
           >
-            <span className="text-gradient-universe block">{profile.heroHeadline}</span>
+            <span className="text-gradient-universe block">
+              {profile.heroHeadline}
+            </span>
           </motion.h1>
 
           <motion.div
@@ -77,9 +80,9 @@ export function HeroSection({ profile }: HeroSectionProps) {
               href={githubHref}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-700/80 bg-slate-900/60 px-4 py-2.5 text-sm text-slate-200 transition-colors hover:border-cyan-400/50 hover:text-cyan-200"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#4B2458] bg-[#190D22]/85 px-4 py-2.5 text-sm text-[#D3C5D8] transition-colors hover:border-[#F000D0]/60 hover:text-[#FFE58A]"
             >
-              <Github className="h-4 w-4" aria-hidden="true" />
+              <Github className="h-4 w-4 text-[#C77DFF]" aria-hidden="true" />
               <span>GitHub</span>
             </a>
 
@@ -87,9 +90,9 @@ export function HeroSection({ profile }: HeroSectionProps) {
               href={leetcodeHref}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-700/80 bg-slate-900/60 px-4 py-2.5 text-sm text-slate-200 transition-colors hover:border-purple-400/50 hover:text-purple-200"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#4B2458] bg-[#190D22]/85 px-4 py-2.5 text-sm text-[#D3C5D8] transition-colors hover:border-[#FFD700]/60 hover:text-[#FFE58A]"
             >
-              <Code2 className="h-4 w-4" aria-hidden="true" />
+              <Code2 className="h-4 w-4 text-[#FFD700]" aria-hidden="true" />
               <span>LeetCode</span>
             </a>
 
@@ -97,9 +100,9 @@ export function HeroSection({ profile }: HeroSectionProps) {
               href={linkedinHref}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-700/80 bg-slate-900/60 px-4 py-2.5 text-sm text-slate-200 transition-colors hover:border-blue-400/50 hover:text-blue-200"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#4B2458] bg-[#190D22]/85 px-4 py-2.5 text-sm text-[#D3C5D8] transition-colors hover:border-[#FF4DE1]/60 hover:text-[#FFF8FF]"
             >
-              <Linkedin className="h-4 w-4" aria-hidden="true" />
+              <Linkedin className="h-4 w-4 text-[#FF4DE1]" aria-hidden="true" />
               <span>LinkedIn</span>
             </a>
           </motion.div>
@@ -111,12 +114,12 @@ export function HeroSection({ profile }: HeroSectionProps) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.55, duration: 0.6 }}
-          className="mt-14 inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.22em] text-slate-400 transition-colors hover:text-cyan-300"
+          className="mt-14 inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.22em] text-[#A995B2] transition-colors hover:text-[#FFE58A]"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-full border border-cyan-400/35 bg-cyan-500/10 text-cyan-300">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#A67C00]/70 bg-[#24102D]/85 text-[#FFD700]">
             <ArrowDown className="h-4 w-4 animate-bounce" aria-hidden="true" />
           </span>
-          <span>Scroll to transform the universe</span>
+          <span>Scroll to explore portfolio</span>
         </motion.a>
       </motion.div>
     </section>

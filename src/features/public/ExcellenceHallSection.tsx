@@ -11,7 +11,7 @@ interface ExcellenceHallSectionProps {
 }
 
 interface AchievementVisualTheme {
-  key: 'gold' | 'purple' | 'cyan' | 'indigo' | 'blue';
+  key: 'gold' | 'magenta' | 'royal' | 'plum' | 'pinkgold';
   eyebrowClass: string;
   lineClass: string;
   categoryBadgeClass: string;
@@ -19,7 +19,6 @@ interface AchievementVisualTheme {
   stageFrameClass: string;
   emblemCircleClass: string;
   progressBorderClass: string;
-  progressDotClass: string;
 }
 
 function getAchievementTheme(item: AchievementItem): AchievementVisualTheme {
@@ -33,36 +32,34 @@ function getAchievementTheme(item: AchievementItem): AchievementVisualTheme {
   ) {
     return {
       key: 'gold',
-      eyebrowClass: 'text-amber-300',
-      lineClass: 'from-amber-400/80 via-yellow-500/40 to-transparent',
+      eyebrowClass: 'text-[#FFD700]',
+      lineClass: 'from-[#FFD700]/85 via-[#FFC000]/45 to-transparent',
       categoryBadgeClass:
-        'border-amber-400/45 bg-amber-500/15 text-amber-200',
+        'border-[#FFD700]/50 bg-[#A67C00]/22 text-[#FFE58A]',
       recognitionBadgeClass:
-        'border-amber-300/50 bg-amber-400/15 text-amber-100',
+        'border-[#F000D0]/45 bg-[#650078]/40 text-[#FFF8FF]',
       stageFrameClass:
-        'border-amber-400/35 bg-gradient-to-br from-amber-500/[0.12] via-slate-950/90 to-purple-500/[0.08] shadow-[0_24px_60px_-24px_rgba(251,191,36,0.28)]',
+        'border-[#FFD700]/45 bg-gradient-to-br from-[#A67C00]/[0.18] via-[#190D22]/95 to-[#650078]/[0.24] shadow-[0_24px_60px_-24px_rgba(255,215,0,0.3)]',
       emblemCircleClass:
-        'border-amber-400/55 bg-gradient-to-br from-amber-400/25 via-yellow-500/10 to-slate-950 text-amber-300',
-      progressBorderClass: 'border-amber-400 bg-amber-500/10 text-white',
-      progressDotClass: 'bg-amber-300',
+        'border-[#FFD700]/65 bg-gradient-to-br from-[#FFD700]/25 via-[#A67C00]/15 to-[#0B0610] text-[#FFD700]',
+      progressBorderClass: 'border-[#FFD700] bg-[#A67C00]/15 text-[#FFF8FF]',
     };
   }
 
   if (item.badgeType === 'award' || categoryLower.includes('hackathon')) {
     return {
-      key: 'purple',
-      eyebrowClass: 'text-purple-300',
-      lineClass: 'from-purple-400/80 via-cyan-400/40 to-transparent',
+      key: 'magenta',
+      eyebrowClass: 'text-[#FF4DE1]',
+      lineClass: 'from-[#F000D0]/85 via-[#D000B5]/45 to-transparent',
       categoryBadgeClass:
-        'border-purple-400/45 bg-purple-500/15 text-purple-200',
+        'border-[#F000D0]/50 bg-[#D000B5]/18 text-[#FF4DE1]',
       recognitionBadgeClass:
-        'border-cyan-400/40 bg-cyan-500/12 text-cyan-200',
+        'border-[#FFD700]/45 bg-[#A67C00]/18 text-[#FFE58A]',
       stageFrameClass:
-        'border-purple-400/30 bg-gradient-to-br from-purple-500/[0.11] via-slate-950/90 to-cyan-500/[0.08] shadow-[0_24px_60px_-24px_rgba(168,85,247,0.24)]',
+        'border-[#D000B5]/45 bg-gradient-to-br from-[#650078]/30 via-[#190D22]/95 to-[#D000B5]/15 shadow-[0_24px_60px_-24px_rgba(240,0,208,0.28)]',
       emblemCircleClass:
-        'border-purple-400/50 bg-gradient-to-br from-purple-500/20 via-cyan-500/10 to-slate-950 text-purple-300',
-      progressBorderClass: 'border-purple-400 bg-purple-500/10 text-white',
-      progressDotClass: 'bg-purple-400',
+        'border-[#F000D0]/60 bg-gradient-to-br from-[#D000B5]/25 via-[#650078]/20 to-[#0B0610] text-[#FF4DE1]',
+      progressBorderClass: 'border-[#F000D0] bg-[#D000B5]/12 text-[#FFF8FF]',
     };
   }
 
@@ -74,50 +71,48 @@ function getAchievementTheme(item: AchievementItem): AchievementVisualTheme {
       categoryLower.includes('technical') || titleLower.includes('technical');
     if (isTechnical) {
       return {
-        key: 'indigo',
-        eyebrowClass: 'text-cyan-300',
-        lineClass: 'from-indigo-400/80 via-cyan-400/40 to-transparent',
+        key: 'plum',
+        eyebrowClass: 'text-[#C77DFF]',
+        lineClass: 'from-[#C77DFF]/80 via-[#D000B5]/40 to-transparent',
         categoryBadgeClass:
-          'border-indigo-400/45 bg-indigo-500/15 text-indigo-200',
+          'border-[#C77DFF]/45 bg-[#650078]/28 text-[#FFF8FF]',
         recognitionBadgeClass:
-          'border-cyan-400/35 bg-cyan-500/10 text-cyan-200',
+          'border-[#FFD700]/40 bg-[#A67C00]/15 text-[#FFE58A]',
         stageFrameClass:
-          'border-indigo-400/30 bg-gradient-to-br from-indigo-500/[0.11] via-slate-950/90 to-cyan-500/[0.07] shadow-[0_24px_60px_-24px_rgba(99,102,241,0.22)]',
+          'border-[#4B2458] bg-gradient-to-br from-[#31003F]/55 via-[#190D22]/95 to-[#650078]/25 shadow-[0_24px_60px_-24px_rgba(199,125,255,0.22)]',
         emblemCircleClass:
-          'border-indigo-400/45 bg-gradient-to-br from-indigo-500/20 via-cyan-500/10 to-slate-950 text-indigo-300',
-        progressBorderClass: 'border-indigo-400 bg-indigo-500/10 text-white',
-        progressDotClass: 'bg-indigo-400',
+          'border-[#C77DFF]/55 bg-gradient-to-br from-[#650078]/30 via-[#31003F]/30 to-[#0B0610] text-[#C77DFF]',
+        progressBorderClass: 'border-[#C77DFF] bg-[#650078]/20 text-[#FFF8FF]',
       };
     }
     return {
-      key: 'blue',
-      eyebrowClass: 'text-blue-300',
-      lineClass: 'from-blue-400/80 via-purple-400/40 to-transparent',
+      key: 'pinkgold',
+      eyebrowClass: 'text-[#FFE58A]',
+      lineClass: 'from-[#D000B5]/75 via-[#FFD700]/45 to-transparent',
       categoryBadgeClass:
-        'border-blue-400/45 bg-blue-500/15 text-blue-200',
+        'border-[#4B2458] bg-[#24102D] text-[#D3C5D8]',
       recognitionBadgeClass:
-        'border-purple-400/35 bg-purple-500/10 text-purple-200',
+        'border-[#FFD700]/40 bg-[#A67C00]/18 text-[#FFE58A]',
       stageFrameClass:
-        'border-blue-400/30 bg-gradient-to-br from-blue-500/[0.11] via-slate-950/90 to-purple-500/[0.07] shadow-[0_24px_60px_-24px_rgba(59,130,246,0.22)]',
+        'border-[#4B2458] bg-gradient-to-br from-[#24102D]/90 via-[#190D22]/95 to-[#A67C00]/[0.14] shadow-[0_24px_60px_-24px_rgba(208,0,181,0.22)]',
       emblemCircleClass:
-        'border-blue-400/45 bg-gradient-to-br from-blue-500/20 via-purple-500/10 to-slate-950 text-blue-300',
-      progressBorderClass: 'border-blue-400 bg-blue-500/10 text-white',
-      progressDotClass: 'bg-blue-400',
+        'border-[#FFD700]/45 bg-gradient-to-br from-[#650078]/25 via-[#A67C00]/15 to-[#0B0610] text-[#FFE58A]',
+      progressBorderClass: 'border-[#FFD700]/75 bg-[#24102D] text-[#FFF8FF]',
     };
   }
 
   return {
-    key: 'cyan',
-    eyebrowClass: 'text-cyan-300',
-    lineClass: 'from-cyan-400/80 via-blue-500/40 to-transparent',
-    categoryBadgeClass: 'border-cyan-400/45 bg-cyan-500/15 text-cyan-200',
-    recognitionBadgeClass: 'border-blue-400/40 bg-blue-500/12 text-blue-200',
+    key: 'royal',
+    eyebrowClass: 'text-[#C77DFF]',
+    lineClass: 'from-[#C77DFF]/80 via-[#FFD700]/45 to-transparent',
+    categoryBadgeClass: 'border-[#C77DFF]/45 bg-[#650078]/25 text-[#FFF8FF]',
+    recognitionBadgeClass:
+      'border-[#FFD700]/50 bg-[#A67C00]/20 text-[#FFE58A]',
     stageFrameClass:
-      'border-cyan-400/30 bg-gradient-to-br from-cyan-500/[0.11] via-slate-950/90 to-blue-500/[0.08] shadow-[0_24px_60px_-24px_rgba(34,211,238,0.24)]',
+      'border-[#D000B5]/40 bg-gradient-to-br from-[#650078]/25 via-[#190D22]/95 to-[#A67C00]/[0.15] shadow-[0_24px_60px_-24px_rgba(199,125,255,0.26)]',
     emblemCircleClass:
-      'border-cyan-400/50 bg-gradient-to-br from-cyan-500/20 via-blue-500/10 to-slate-950 text-cyan-300',
-    progressBorderClass: 'border-cyan-400 bg-cyan-500/10 text-white',
-    progressDotClass: 'bg-cyan-400',
+      'border-[#FFD700]/50 bg-gradient-to-br from-[#650078]/25 via-[#D000B5]/15 to-[#0B0610] text-[#FFD700]',
+    progressBorderClass: 'border-[#C77DFF] bg-[#650078]/20 text-[#FFF8FF]',
   };
 }
 
@@ -169,17 +164,17 @@ export function ExcellenceHallSection({
         {/* LEFT COLUMN — Sticky Visual Recognition Showcase & Scroll Progress */}
         <aside className="pt-24 pb-4 lg:sticky lg:top-0 lg:col-span-5 lg:flex lg:h-[100svh] lg:flex-col lg:justify-center lg:py-0">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.24em] text-amber-300">
+            <p className="font-mono text-xs uppercase tracking-[0.24em] text-[#FFD700]">
               07 // Achievements &amp; Honors
             </p>
             <h2
               id="achievements-heading"
-              className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl"
+              className="mt-2 text-3xl font-bold tracking-tight text-[#FFF8FF] sm:text-4xl"
             >
               Achievements &amp;{' '}
-              <span className="text-gradient-universe">Honors</span>
+              <span className="text-gradient-gold">Honors</span>
             </h2>
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-slate-300 sm:text-base">
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-[#D3C5D8] sm:text-base">
               Recognitions, competitive achievements, innovation awards, and
               leadership accomplishments.
             </p>
@@ -195,7 +190,7 @@ export function ExcellenceHallSection({
                   exit={reducedMotion ? undefined : { opacity: 0, y: -10 }}
                   transition={{ duration: 0.28, ease: 'easeOut' }}
                   className={cn(
-                    'glass-panel relative overflow-hidden rounded-3xl border p-6',
+                    'glass-panel royal-angular-card relative overflow-hidden rounded-3xl border p-6',
                     activeTheme.stageFrameClass,
                   )}
                 >
@@ -204,7 +199,7 @@ export function ExcellenceHallSection({
                       {String(safeIndex + 1).padStart(2, '0')} /{' '}
                       {String(totalCount).padStart(2, '0')}
                     </span>
-                    <span className="text-slate-400">
+                    <span className="text-[#A995B2]">
                       {activeItem.achievedAt ?? activeItem.category}
                     </span>
                   </div>
@@ -241,7 +236,7 @@ export function ExcellenceHallSection({
                             {isHeroGold ? (
                               <div
                                 aria-hidden="true"
-                                className="absolute inset-2.5 rounded-full border border-dashed border-amber-300/50"
+                                className="absolute inset-2.5 rounded-full border border-dashed border-[#FFD700]/55"
                               />
                             ) : null}
                             <ActiveIcon
@@ -254,11 +249,11 @@ export function ExcellenceHallSection({
                     )}
                   </div>
 
-                  <div className="border-t border-slate-800/80 pt-3">
-                    <p className="text-sm font-semibold text-white line-clamp-1">
+                  <div className="border-t border-[#4B2458]/75 pt-3">
+                    <p className="text-sm font-semibold text-[#FFF8FF] line-clamp-1">
                       {activeItem.title}
                     </p>
-                    <p className="mt-1 font-mono text-[11px] text-slate-400">
+                    <p className="mt-1 font-mono text-[11px] text-[#A995B2]">
                       {activeItem.issuer}
                     </p>
                   </div>
@@ -280,7 +275,7 @@ export function ExcellenceHallSection({
                         'flex items-center justify-between border-l-2 py-1.5 pl-3 pr-2 text-xs transition-colors duration-200',
                         isActive
                           ? entryTheme.progressBorderClass
-                          : 'border-slate-800 text-slate-500',
+                          : 'border-[#4B2458]/70 text-[#A995B2]',
                       )}
                     >
                       <span className="truncate font-medium">
@@ -298,7 +293,7 @@ export function ExcellenceHallSection({
         <div className="lg:col-span-7">
           {totalCount === 0 ? (
             <div className="flex min-h-[50svh] items-center">
-              <p className="text-sm text-slate-400">
+              <p className="text-sm text-[#A995B2]">
                 No achievements published yet.
               </p>
             </div>
@@ -332,7 +327,7 @@ export function ExcellenceHallSection({
                     {/* Mobile / Tablet Visual Emblem Stage */}
                     <div
                       className={cn(
-                        'glass-panel flex items-center gap-4 rounded-2xl border p-4 lg:hidden',
+                        'glass-panel royal-angular-card flex items-center gap-4 rounded-2xl border p-4 lg:hidden',
                         theme.stageFrameClass,
                       )}
                     >
@@ -369,7 +364,7 @@ export function ExcellenceHallSection({
                         >
                           {sequenceCode} / {totalCode}
                         </p>
-                        <p className="truncate font-mono text-xs text-slate-300">
+                        <p className="truncate font-mono text-xs text-[#D3C5D8]">
                           {item.issuer}
                         </p>
                       </div>
@@ -380,7 +375,9 @@ export function ExcellenceHallSection({
                       <span
                         className={cn(
                           'font-mono text-2xl font-bold tracking-tight sm:text-3xl',
-                          theme.eyebrowClass,
+                          isHeroGold
+                            ? 'text-gradient-gold'
+                            : theme.eyebrowClass,
                         )}
                       >
                         {sequenceCode}
@@ -407,7 +404,7 @@ export function ExcellenceHallSection({
                       ) : null}
 
                       {item.achievedAt ? (
-                        <span className="rounded-full border border-slate-700/80 bg-slate-900/75 px-3 py-1 font-mono text-[11px] text-slate-200">
+                        <span className="rounded-full border border-[#4B2458] bg-[#190D22]/85 px-3 py-1 font-mono text-[11px] text-[#FFE58A]">
                           {item.achievedAt}
                         </span>
                       ) : null}
@@ -418,10 +415,10 @@ export function ExcellenceHallSection({
                       <h3
                         id={`ach-title-${item.id}`}
                         className={cn(
-                          'font-bold tracking-tight text-white',
+                          'font-bold tracking-tight',
                           isHeroGold
-                            ? 'text-2xl sm:text-4xl'
-                            : 'text-2xl sm:text-3xl',
+                            ? 'text-gradient-gold text-2xl sm:text-4xl'
+                            : 'text-2xl text-[#FFF8FF] sm:text-3xl',
                         )}
                       >
                         {item.title}
@@ -436,19 +433,19 @@ export function ExcellenceHallSection({
                     </div>
 
                     {/* Narrative Description */}
-                    <p className="text-base leading-relaxed text-slate-200 sm:text-[17px] sm:leading-8">
+                    <p className="text-base leading-relaxed text-[#D3C5D8] sm:text-[17px] sm:leading-8">
                       {item.description}
                     </p>
 
                     {/* Footer Context & Optional Proof Link */}
-                    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/80 pt-4 font-mono text-xs text-slate-400">
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#4B2458]/70 pt-4 font-mono text-xs text-[#A995B2]">
                       <span>{item.issuer}</span>
                       {item.proofUrl ? (
                         <a
                           href={item.proofUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1.5 text-cyan-300 transition-colors hover:text-cyan-200"
+                          className="inline-flex items-center gap-1.5 text-[#FFD700] transition-colors hover:text-[#FFE58A]"
                         >
                           <ExternalLink
                             className="h-3.5 w-3.5"

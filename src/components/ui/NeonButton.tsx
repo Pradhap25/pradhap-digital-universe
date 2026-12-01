@@ -1,15 +1,17 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react';
 import { cn } from './cn';
 
-type ButtonVariant = 'primary' | 'secondary' | 'ghost';
+type ButtonVariant = 'primary' | 'secondary' | 'gold' | 'ghost';
 
 const VARIANT_STYLES: Record<ButtonVariant, string> = {
   primary:
-    'bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-600 text-slate-950 font-semibold shadow-lg shadow-cyan-500/20 hover:brightness-110',
+    'bg-gradient-royal border border-[#FF4DE1]/45 text-[#FFF8FF] font-semibold shadow-[0_10px_28px_-8px_rgba(208,0,181,0.5)] hover:brightness-110 hover:border-[#FFD700]/55',
   secondary:
-    'glass-panel text-cyan-200 border border-cyan-400/30 hover:border-cyan-300/60 hover:bg-slate-900/80',
+    'glass-panel text-[#FFE58A] border border-[#A67C00]/65 hover:border-[#FFD700]/80 hover:bg-[#24102D]',
+  gold:
+    'bg-gradient-gold border border-[#FFE58A]/60 text-[#0B0610] font-semibold shadow-[0_10px_28px_-8px_rgba(255,215,0,0.4)] hover:brightness-110',
   ghost:
-    'text-slate-300 hover:text-cyan-300 hover:bg-slate-800/50',
+    'text-[#D3C5D8] hover:text-[#FFE58A] hover:bg-[#24102D]/80',
 };
 
 const BASE_CLASSES =

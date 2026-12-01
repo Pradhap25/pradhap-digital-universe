@@ -5,12 +5,80 @@
   --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-space-950: #030614;
-  --color-space-900: #091024;
-  --color-space-850: #111827;
-  --color-cyan-glow: #22d3ee;
-  --color-blue-electric: #3b82f6;
-  --color-purple-nebula: #a855f7;
+  --color-space-950: #0B0610;
+  --color-space-900: #16091D;
+  --color-space-850: #190D22;
+  --color-royal-elevated: #24102D;
+  --color-royal-border: #4B2458;
+  --color-purple-deep: #31003F;
+  --color-purple-royal: #650078;
+  --color-purple-primary: #800080;
+  --color-magenta: #D000B5;
+  --color-magenta-bright: #F000D0;
+  --color-pink-glow: #FF4DE1;
+  --color-gold-metallic: #FFD700;
+  --color-gold-yellow: #FFC000;
+  --color-gold-dark: #A67C00;
+  --color-gold-soft: #FFE58A;
+}
+
+:root {
+  /* Background & Surface Tokens */
+  --bg-primary: #0B0610;
+  --bg-secondary: #16091D;
+  --bg-deep-purple: #31003F;
+  --surface-card: #190D22;
+  --surface-elevated: #24102D;
+  --border-royal: #4B2458;
+
+  /* Purple & Magenta Brand Tokens */
+  --purple-deep: #31003F;
+  --purple-royal: #650078;
+  --purple-primary: #800080;
+  --magenta: #D000B5;
+  --magenta-bright: #F000D0;
+  --pink-glow: #FF4DE1;
+
+  /* Metallic Gold Tokens */
+  --gold-metallic: #FFD700;
+  --gold-yellow: #FFC000;
+  --gold-dark: #A67C00;
+  --gold-soft: #FFE58A;
+
+  /* Typography Tokens */
+  --text-primary: #FFF8FF;
+  --text-secondary: #D3C5D8;
+  --text-muted: #A995B2;
+  --text-gold: #FFD700;
+  --text-purple-highlight: #C77DFF;
+
+  /* Signature Gradients */
+  --gradient-purple-magenta: linear-gradient(
+    110deg,
+    #31003F 0%,
+    #650078 35%,
+    #D000B5 70%,
+    #F000D0 100%
+  );
+  --gradient-purple-magenta-text: linear-gradient(
+    110deg,
+    #C77DFF 0%,
+    #F000D0 52%,
+    #FF4DE1 100%
+  );
+  --gradient-metallic-gold: linear-gradient(
+    110deg,
+    #A67C00 0%,
+    #FFD700 45%,
+    #FFC000 75%,
+    #FFE58A 100%
+  );
+
+  /* Interactive State Tokens */
+  --state-hover-border: rgba(240, 0, 208, 0.58);
+  --state-hover-gold-border: rgba(255, 215, 0, 0.55);
+  --state-active-bg: rgba(208, 0, 181, 0.22);
+  --state-focus-ring: #FFD700;
 }
 
 @layer base {
@@ -28,8 +96,8 @@
   }
 
   body {
-    background-color: #030614;
-    color: #f1f5f9;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
     font-family: var(--font-sans);
     overflow-x: clip;
   }
@@ -42,45 +110,91 @@
   }
 
   :focus-visible {
-    outline: 2px solid #22d3ee;
+    outline: 2px solid var(--state-focus-ring);
     outline-offset: 3px;
   }
 }
 
 .glass-panel {
+  position: relative;
   background: linear-gradient(
     145deg,
-    rgba(13, 21, 42, 0.76),
-    rgba(7, 12, 27, 0.6)
+    rgba(36, 16, 45, 0.84),
+    rgba(11, 6, 16, 0.82)
   );
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(75, 36, 88, 0.82);
   box-shadow:
-    0 16px 48px -18px rgba(2, 6, 23, 0.88),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    0 18px 48px -18px rgba(11, 6, 16, 0.94),
+    0 0 28px -16px rgba(208, 0, 181, 0.2),
+    inset 0 1px 0 rgba(255, 229, 138, 0.08);
 }
 
 .glass-dock {
   background: linear-gradient(
     135deg,
-    rgba(8, 14, 32, 0.78),
-    rgba(12, 18, 40, 0.65)
+    rgba(36, 16, 45, 0.88),
+    rgba(11, 6, 16, 0.86)
   );
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
-  border: 1px solid rgba(56, 189, 248, 0.2);
+  border: 1px solid rgba(208, 0, 181, 0.32);
   box-shadow:
-    0 20px 50px -15px rgba(2, 6, 23, 0.9),
-    0 0 30px -12px rgba(34, 211, 238, 0.22),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    0 20px 50px -15px rgba(11, 6, 16, 0.95),
+    0 0 32px -12px rgba(240, 0, 208, 0.26),
+    inset 0 1px 0 rgba(255, 215, 0, 0.14);
 }
 
 .text-gradient-universe {
-  background: linear-gradient(115deg, #67e8f9 0%, #3b82f6 48%, #c084fc 100%);
+  background: var(--gradient-purple-magenta-text);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+.text-gradient-gold {
+  background: var(--gradient-metallic-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-gradient-royal {
+  background-image: var(--gradient-purple-magenta);
+}
+
+.bg-gradient-gold {
+  background-image: var(--gradient-metallic-gold);
+}
+
+/* Subtle angular metallic gold corner bevel detail */
+.royal-angular-card {
+  position: relative;
+}
+
+.royal-angular-card::before,
+.royal-angular-card::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  border-color: rgba(255, 215, 0, 0.48);
+}
+
+.royal-angular-card::before {
+  top: 10px;
+  left: 10px;
+  border-top: 1.5px solid rgba(255, 215, 0, 0.55);
+  border-left: 1.5px solid rgba(255, 215, 0, 0.55);
+}
+
+.royal-angular-card::after {
+  right: 10px;
+  bottom: 10px;
+  border-right: 1.5px solid rgba(240, 0, 208, 0.5);
+  border-bottom: 1.5px solid rgba(240, 0, 208, 0.5);
 }
 
 .snap-section {
@@ -88,13 +202,22 @@
   scroll-snap-align: start;
 }
 
+/* Reference-inspired deep royal purple backdrop with magenta lighting and subtle angular gold geometry */
 .universe-grid-bg {
   background-image:
-    radial-gradient(circle at 20% 15%, rgba(168, 85, 247, 0.14), transparent 36%),
-    radial-gradient(circle at 80% 25%, rgba(34, 211, 238, 0.12), transparent 34%),
-    linear-gradient(to right, rgba(148, 163, 184, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 52px 52px, 52px 52px;
+    radial-gradient(circle at 18% 14%, rgba(101, 0, 120, 0.34), transparent 42%),
+    radial-gradient(circle at 82% 24%, rgba(208, 0, 181, 0.16), transparent 38%),
+    radial-gradient(circle at 50% 82%, rgba(49, 0, 63, 0.42), transparent 48%),
+    linear-gradient(128deg, transparent 48.5%, rgba(255, 215, 0, 0.045) 49%, transparent 49.5%),
+    linear-gradient(to right, rgba(199, 125, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(199, 125, 255, 0.045) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    56px 56px,
+    56px 56px;
 }
 
 @keyframes trailDrift {

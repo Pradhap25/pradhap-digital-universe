@@ -63,10 +63,10 @@ export function HeroCoreGroup({
         <mesh ref={coreRef} scale={isCompact ? 0.78 : 1}>
           <icosahedronGeometry args={[1.05, 0]} />
           <meshStandardMaterial
-            color="#0b152d"
-            emissive="#1d4ed8"
-            emissiveIntensity={0.28}
-            metalness={0.82}
+            color="#31003F"
+            emissive="#D000B5"
+            emissiveIntensity={0.34}
+            metalness={0.84}
             roughness={0.22}
             flatShading
           />
@@ -130,24 +130,24 @@ export function ExperienceGroup({
           position={[0, 0.55, 0.15]}
           width={2.65}
           height={0.92}
-          frameColor="#a855f7"
-          plateBackground="rgba(248, 250, 252, 0.94)"
+          frameColor="#F000D0"
+          plateBackground="rgba(255, 248, 255, 0.94)"
         />
         <BrandMonolith
           logoUrl={azureLogo}
           position={[-0.9, -0.65, 0.25]}
           width={0.85}
           height={0.65}
-          frameColor="#0ea5e9"
-          plateBackground="rgba(15, 23, 42, 0.85)"
+          frameColor="#FFD700"
+          plateBackground="rgba(25, 13, 34, 0.9)"
         />
         {/* Azure Synapse-inspired Data Pipeline Conduit & Workflow Nodes */}
         {[0, 0.55, 1.1].map((xPos, idx) => (
           <mesh key={xPos} position={[xPos, -0.65, 0.1]}>
             <boxGeometry args={[0.34, 0.34, 0.34]} />
             <meshStandardMaterial
-              color="#0f172a"
-              emissive={idx === 1 ? '#a855f7' : '#22d3ee'}
+              color="#190D22"
+              emissive={idx === 1 ? '#FFD700' : '#D000B5'}
               emissiveIntensity={0.65}
               metalness={0.8}
               roughness={0.2}
@@ -156,7 +156,7 @@ export function ExperienceGroup({
         ))}
         <mesh position={[0.55, -0.65, 0.1]} rotation={[0, 0, Math.PI / 2]}>
           <cylinderGeometry args={[0.025, 0.025, 1.4, 12]} />
-          <meshStandardMaterial color="#38bdf8" emissive="#0284c7" emissiveIntensity={0.8} />
+          <meshStandardMaterial color="#C77DFF" emissive="#650078" emissiveIntensity={0.8} />
         </mesh>
       </group>
 
@@ -167,21 +167,21 @@ export function ExperienceGroup({
           position={[0, 0.45, 0.18]}
           width={2.35}
           height={1.18}
-          frameColor="#38bdf8"
+          frameColor="#FFD700"
         />
         {/* Clean Enterprise ML Data Processing & Deduplication Structure */}
         <mesh position={[0, -0.78, 0.1]} rotation={[Math.PI / 2, 0, 0]}>
           <torusGeometry args={[1.15, 0.022, 16, 72]} />
-          <meshStandardMaterial color="#009ad9" emissive="#007fc4" emissiveIntensity={0.75} />
+          <meshStandardMaterial color="#D000B5" emissive="#650078" emissiveIntensity={0.75} />
         </mesh>
         {[-0.85, 0, 0.85].map((xPos, idx) => (
           <mesh key={xPos} position={[xPos, -0.78, 0.1]}>
             <octahedronGeometry args={[idx === 1 ? 0.28 : 0.2, 0]} />
             <meshStandardMaterial
-              color="#38bdf8"
-              emissive="#0284c7"
+              color="#FFD700"
+              emissive="#A67C00"
               emissiveIntensity={0.75}
-              metalness={0.75}
+              metalness={0.85}
               roughness={0.2}
             />
           </mesh>
@@ -270,8 +270,8 @@ export function SkillsGroup({
         position={[0, 0.72, 0.25]}
         width={1.35}
         height={0.95}
-        frameColor="#22d3ee"
-        plateBackground="rgba(10, 18, 38, 0.86)"
+        frameColor="#FFD700"
+        plateBackground="rgba(25, 13, 34, 0.9)"
       />
 
       {/* Paired 3D Technology Structure */}
@@ -282,8 +282,8 @@ export function SkillsGroup({
               <mesh key={yPos} position={[0, yPos, 0]}>
                 <cylinderGeometry args={[0.85, 0.85, 0.3, 32]} />
                 <meshStandardMaterial
-                  color="#0f172a"
-                  emissive="#06b6d4"
+                  color="#190D22"
+                  emissive="#D000B5"
                   emissiveIntensity={0.55}
                   metalness={0.85}
                   roughness={0.22}
@@ -295,20 +295,20 @@ export function SkillsGroup({
           <group>
             <mesh>
               <boxGeometry args={[1.55, 1.15, 1.05]} />
-              <meshStandardMaterial color="#22d3ee" wireframe />
+              <meshStandardMaterial color="#FFD700" wireframe />
             </mesh>
             <mesh scale={0.5}>
               <boxGeometry args={[1.1, 1.1, 1.1]} />
-              <meshStandardMaterial color="#38bdf8" emissive="#0284c7" emissiveIntensity={0.8} />
+              <meshStandardMaterial color="#F000D0" emissive="#650078" emissiveIntensity={0.8} />
             </mesh>
           </group>
         ) : mode === 'analytics' ? (
           <group position={[0, -0.4, 0]}>
             {[
-              { x: -0.65, h: 0.65, color: '#38bdf8' },
-              { x: -0.22, h: 1.25, color: '#22d3ee' },
-              { x: 0.22, h: 0.9, color: '#f59e0b' },
-              { x: 0.65, h: 1.5, color: '#a855f7' },
+              { x: -0.65, h: 0.65, color: '#C77DFF' },
+              { x: -0.22, h: 1.25, color: '#F000D0' },
+              { x: 0.22, h: 0.9, color: '#FFD700' },
+              { x: 0.65, h: 1.5, color: '#650078' },
             ].map((bar) => (
               <mesh key={bar.x} position={[bar.x, bar.h / 2, 0]}>
                 <boxGeometry args={[0.28, bar.h, 0.28]} />
@@ -320,11 +320,11 @@ export function SkillsGroup({
           <group>
             <mesh>
               <dodecahedronGeometry args={[0.82, 0]} />
-              <meshStandardMaterial color="#a855f7" emissive="#7e22ce" emissiveIntensity={0.75} wireframe />
+              <meshStandardMaterial color="#D000B5" emissive="#650078" emissiveIntensity={0.75} wireframe />
             </mesh>
             <mesh scale={0.45}>
               <icosahedronGeometry args={[1, 0]} />
-              <meshStandardMaterial color="#22d3ee" emissive="#22d3ee" emissiveIntensity={0.9} />
+              <meshStandardMaterial color="#FFD700" emissive="#A67C00" emissiveIntensity={0.9} />
             </mesh>
           </group>
         ) : mode === 'cloud' ? (
@@ -337,7 +337,7 @@ export function SkillsGroup({
             ].map((pos, idx) => (
               <mesh key={idx} position={pos as [number, number, number]}>
                 <icosahedronGeometry args={[0.28, 0]} />
-                <meshStandardMaterial color="#38bdf8" emissive="#0284c7" emissiveIntensity={0.75} />
+                <meshStandardMaterial color="#C77DFF" emissive="#650078" emissiveIntensity={0.75} />
               </mesh>
             ))}
           </group>
@@ -352,8 +352,8 @@ export function SkillsGroup({
               <mesh key={idx} position={pos as [number, number, number]}>
                 <boxGeometry args={[0.55, 0.55, 0.55]} />
                 <meshStandardMaterial
-                  color="#0f172a"
-                  emissive={idx % 2 === 0 ? '#06b6d4' : '#3b82f6'}
+                  color="#190D22"
+                  emissive={idx % 2 === 0 ? '#D000B5' : '#FFD700'}
                   emissiveIntensity={0.6}
                 />
               </mesh>
@@ -373,8 +373,8 @@ export function SkillsGroup({
               <mesh key={idx} position={pos as [number, number, number]}>
                 <sphereGeometry args={[0.18, 16, 16]} />
                 <meshStandardMaterial
-                  color={idx < 2 ? '#22d3ee' : idx < 5 ? '#3b82f6' : '#a855f7'}
-                  emissive={idx < 2 ? '#0891b2' : idx < 5 ? '#1d4ed8' : '#7e22ce'}
+                  color={idx < 2 ? '#FFD700' : idx < 5 ? '#F000D0' : '#C77DFF'}
+                  emissive={idx < 2 ? '#A67C00' : idx < 5 ? '#650078' : '#800080'}
                   emissiveIntensity={0.75}
                 />
               </mesh>
@@ -450,14 +450,14 @@ export function ContactRelayGroup({
       <group ref={relayRef}>
         <mesh>
           <octahedronGeometry args={[0.45, 0]} />
-          <meshStandardMaterial color="#22d3ee" emissive="#22d3ee" emissiveIntensity={0.85} />
+          <meshStandardMaterial color="#FFD700" emissive="#FFD700" emissiveIntensity={0.85} />
         </mesh>
         {[0.95, 1.4, 1.85].map((radius, idx) => (
           <mesh key={radius} rotation={[idx * 0.45, idx * 0.35, 0]}>
             <torusGeometry args={[radius, 0.014, 16, 72]} />
             <meshStandardMaterial
-              color={idx % 2 === 0 ? '#22d3ee' : '#3b82f6'}
-              emissive={idx % 2 === 0 ? '#22d3ee' : '#3b82f6'}
+              color={idx % 2 === 0 ? '#F000D0' : '#FFD700'}
+              emissive={idx % 2 === 0 ? '#D000B5' : '#A67C00'}
               emissiveIntensity={0.65}
             />
           </mesh>

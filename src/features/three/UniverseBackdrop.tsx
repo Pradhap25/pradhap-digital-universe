@@ -14,17 +14,17 @@ interface UniverseBackdropProps {
 }
 
 const SECTION_ACCENT_LINE: Record<PortfolioSectionId, string> = {
-  identity: 'from-transparent via-cyan-400/35 to-transparent',
-  about: 'from-transparent via-sky-400/35 to-transparent',
-  education: 'from-transparent via-blue-400/35 to-transparent',
-  experience: 'from-transparent via-blue-400/35 to-transparent',
-  skills: 'from-transparent via-cyan-300/40 to-transparent',
-  interests: 'from-transparent via-purple-400/40 to-transparent',
-  projects: 'from-transparent via-emerald-400/35 to-transparent',
-  achievements: 'from-transparent via-amber-400/35 to-transparent',
-  certifications: 'from-transparent via-cyan-400/35 to-transparent',
-  research: 'from-transparent via-purple-400/40 to-transparent',
-  contact: 'from-transparent via-cyan-400/35 to-transparent',
+  identity: 'from-transparent via-[#F000D0]/45 to-transparent',
+  about: 'from-transparent via-[#C77DFF]/45 to-transparent',
+  education: 'from-transparent via-[#FFD700]/45 to-transparent',
+  experience: 'from-transparent via-[#D000B5]/45 to-transparent',
+  skills: 'from-transparent via-[#FFD700]/45 to-transparent',
+  interests: 'from-transparent via-[#FF4DE1]/45 to-transparent',
+  projects: 'from-transparent via-[#F000D0]/45 to-transparent',
+  achievements: 'from-transparent via-[#FFD700]/55 to-transparent',
+  certifications: 'from-transparent via-[#D000B5]/45 to-transparent',
+  research: 'from-transparent via-[#FF4DE1]/45 to-transparent',
+  contact: 'from-transparent via-[#FFD700]/45 to-transparent',
 };
 
 export function UniverseBackdrop({
@@ -38,12 +38,12 @@ export function UniverseBackdrop({
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#030614]"
+      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#0B0610]"
     >
-      {/* Crisp subtle depth grid without fog/blur */}
+      {/* Subtle layered deep purple & angular gold geometric surface */}
       <motion.div
         style={reducedMotion ? undefined : { y: gridShiftY }}
-        className="universe-grid-bg absolute -inset-24 opacity-55"
+        className="universe-grid-bg absolute -inset-24 opacity-70"
       />
 
       {/* Sharp directional accent light beam */}
@@ -67,7 +67,7 @@ export function UniverseBackdrop({
       </div>
 
       {/* Clean contrast edge scrim for text legibility */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_52%,rgba(3,6,20,0.58)_100%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_48%,rgba(11,6,16,0.68)_100%)]" />
     </div>
   );
 }

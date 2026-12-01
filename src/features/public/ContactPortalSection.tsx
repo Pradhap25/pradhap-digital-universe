@@ -96,25 +96,29 @@ export function ContactPortalSection({ profile, footer }: ContactPortalSectionPr
           {/* Left Floating Portal Info */}
           <div className="flex flex-col justify-between space-y-6 lg:col-span-5">
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.24em] text-cyan-400">
+              <p className="font-mono text-xs uppercase tracking-[0.24em] text-[#FFD700]">
                 09 // Connect With the Future
               </p>
               <h2
                 id="contact-heading"
-                className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl"
+                className="mt-2 text-3xl font-bold tracking-tight text-[#FFF8FF] sm:text-4xl"
               >
-                Open for <span className="text-gradient-universe">Impact &amp; Collaboration</span>
+                Open for{' '}
+                <span className="text-gradient-universe">
+                  Impact &amp; Collaboration
+                </span>
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
-                Reach out for AI/ML engineering roles, data analytics opportunities, research collaborations, or technical discussions.
+              <p className="mt-3 text-sm leading-relaxed text-[#D3C5D8] sm:text-base">
+                Reach out for AI/ML engineering roles, data analytics
+                opportunities, research collaborations, or technical discussions.
               </p>
             </div>
 
-            <GlassCard glowAccent="cyan" className="space-y-3 p-5">
+            <GlassCard glowAccent="gold" angularGold className="space-y-3 p-5">
               {profile.location ? (
-                <div className="flex items-center justify-between rounded-xl border border-slate-800/80 bg-slate-950/45 px-4 py-2.5 text-xs text-slate-300">
+                <div className="flex items-center justify-between rounded-xl border border-[#4B2458]/80 bg-[#16091D]/75 px-4 py-2.5 text-xs text-[#D3C5D8]">
                   <span className="inline-flex items-center gap-2.5">
-                    <MapPin className="h-4 w-4 text-cyan-400" aria-hidden="true" />
+                    <MapPin className="h-4 w-4 text-[#FFD700]" aria-hidden="true" />
                     <span>{profile.location}</span>
                   </span>
                 </div>
@@ -123,26 +127,26 @@ export function ContactPortalSection({ profile, footer }: ContactPortalSectionPr
               {profile.contactEmail ? (
                 <a
                   href={`mailto:${profile.contactEmail}`}
-                  className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950/65 px-4 py-3 text-sm text-slate-200 transition-colors hover:border-cyan-400/45 hover:text-cyan-200"
+                  className="flex items-center justify-between rounded-xl border border-[#4B2458] bg-[#16091D]/85 px-4 py-3 text-sm text-[#FFF8FF] transition-colors hover:border-[#F000D0]/60 hover:text-[#FFE58A]"
                 >
                   <span className="inline-flex items-center gap-2.5">
-                    <Mail className="h-4 w-4 text-cyan-400" aria-hidden="true" />
+                    <Mail className="h-4 w-4 text-[#F000D0]" aria-hidden="true" />
                     <span>Direct Email Contact</span>
                   </span>
-                  <span className="font-mono text-xs text-cyan-300">Compose</span>
+                  <span className="font-mono text-xs text-[#FFD700]">Compose</span>
                 </a>
               ) : null}
 
               {profile.contactPhone ? (
                 <a
                   href={`tel:${profile.contactPhone}`}
-                  className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950/65 px-4 py-3 text-sm text-slate-200 transition-colors hover:border-cyan-400/45 hover:text-cyan-200"
+                  className="flex items-center justify-between rounded-xl border border-[#4B2458] bg-[#16091D]/85 px-4 py-3 text-sm text-[#FFF8FF] transition-colors hover:border-[#FFD700]/60 hover:text-[#FFE58A]"
                 >
                   <span className="inline-flex items-center gap-2.5">
-                    <Phone className="h-4 w-4 text-cyan-400" aria-hidden="true" />
+                    <Phone className="h-4 w-4 text-[#FFD700]" aria-hidden="true" />
                     <span>{profile.contactPhone}</span>
                   </span>
-                  <span className="font-mono text-xs text-slate-400">Call</span>
+                  <span className="font-mono text-xs text-[#A995B2]">Call</span>
                 </a>
               ) : null}
 
@@ -151,13 +155,13 @@ export function ContactPortalSection({ profile, footer }: ContactPortalSectionPr
                   href={profile.githubUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950/65 px-4 py-3 text-sm text-slate-200 transition-colors hover:border-cyan-400/45 hover:text-cyan-200"
+                  className="flex items-center justify-between rounded-xl border border-[#4B2458] bg-[#16091D]/85 px-4 py-3 text-sm text-[#FFF8FF] transition-colors hover:border-[#F000D0]/60 hover:text-[#FFE58A]"
                 >
                   <span className="inline-flex items-center gap-2.5">
-                    <Github className="h-4 w-4 text-blue-400" aria-hidden="true" />
+                    <Github className="h-4 w-4 text-[#C77DFF]" aria-hidden="true" />
                     <span>GitHub</span>
                   </span>
-                  <span className="font-mono text-xs text-slate-400">Open</span>
+                  <span className="font-mono text-xs text-[#A995B2]">Open</span>
                 </a>
               ) : null}
 
@@ -166,13 +170,13 @@ export function ContactPortalSection({ profile, footer }: ContactPortalSectionPr
                   href={profile.leetcodeUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950/65 px-4 py-3 text-sm text-slate-200 transition-colors hover:border-purple-400/45 hover:text-purple-200"
+                  className="flex items-center justify-between rounded-xl border border-[#4B2458] bg-[#16091D]/85 px-4 py-3 text-sm text-[#FFF8FF] transition-colors hover:border-[#FFD700]/60 hover:text-[#FFE58A]"
                 >
                   <span className="inline-flex items-center gap-2.5">
-                    <Code2 className="h-4 w-4 text-purple-400" aria-hidden="true" />
+                    <Code2 className="h-4 w-4 text-[#FFD700]" aria-hidden="true" />
                     <span>LeetCode</span>
                   </span>
-                  <span className="font-mono text-xs text-slate-400">Open</span>
+                  <span className="font-mono text-xs text-[#A995B2]">Open</span>
                 </a>
               ) : null}
 
@@ -181,13 +185,13 @@ export function ContactPortalSection({ profile, footer }: ContactPortalSectionPr
                   href={profile.linkedinUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950/65 px-4 py-3 text-sm text-slate-200 transition-colors hover:border-blue-400/45 hover:text-blue-200"
+                  className="flex items-center justify-between rounded-xl border border-[#4B2458] bg-[#16091D]/85 px-4 py-3 text-sm text-[#FFF8FF] transition-colors hover:border-[#F000D0]/60 hover:text-[#FFE58A]"
                 >
                   <span className="inline-flex items-center gap-2.5">
-                    <Linkedin className="h-4 w-4 text-blue-400" aria-hidden="true" />
+                    <Linkedin className="h-4 w-4 text-[#FF4DE1]" aria-hidden="true" />
                     <span>LinkedIn Profile</span>
                   </span>
-                  <span className="font-mono text-xs text-slate-400">Open</span>
+                  <span className="font-mono text-xs text-[#A995B2]">Open</span>
                 </a>
               ) : null}
 
@@ -197,13 +201,13 @@ export function ContactPortalSection({ profile, footer }: ContactPortalSectionPr
                   href={link.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950/65 px-4 py-3 text-sm text-slate-200 transition-colors hover:border-cyan-400/45 hover:text-cyan-200"
+                  className="flex items-center justify-between rounded-xl border border-[#4B2458] bg-[#16091D]/85 px-4 py-3 text-sm text-[#FFF8FF] transition-colors hover:border-[#FFD700]/60 hover:text-[#FFE58A]"
                 >
                   <span className="inline-flex items-center gap-2.5">
-                    <ExternalLink className="h-4 w-4 text-cyan-400" aria-hidden="true" />
+                    <ExternalLink className="h-4 w-4 text-[#FFD700]" aria-hidden="true" />
                     <span>{link.label}</span>
                   </span>
-                  <span className="font-mono text-xs text-slate-400">Open</span>
+                  <span className="font-mono text-xs text-[#A995B2]">Open</span>
                 </a>
               ))}
             </GlassCard>
@@ -211,9 +215,11 @@ export function ContactPortalSection({ profile, footer }: ContactPortalSectionPr
 
           {/* Right Collaboration Enquiry Form */}
           <div className="lg:col-span-7">
-            <GlassCard glowAccent="purple" className="p-6 sm:p-8">
-              <h3 className="text-xl font-bold text-white">Send a Collaboration Enquiry</h3>
-              <p className="mt-1 text-xs text-slate-400">
+            <GlassCard glowAccent="magenta" className="p-6 sm:p-8">
+              <h3 className="text-xl font-bold text-[#FFF8FF]">
+                Send a Collaboration Enquiry
+              </h3>
+              <p className="mt-1 text-xs text-[#A995B2]">
                 Messages are stored privately for Admin review only.
               </p>
 
@@ -234,7 +240,7 @@ export function ContactPortalSection({ profile, footer }: ContactPortalSectionPr
 
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="enquiry-name" className="mb-1.5 block text-xs font-medium text-slate-300">
+                    <label htmlFor="enquiry-name" className="mb-1.5 block text-xs font-medium text-[#D3C5D8]">
                       Full Name
                     </label>
                     <input
@@ -246,11 +252,11 @@ export function ContactPortalSection({ profile, footer }: ContactPortalSectionPr
                         setFormState((prev) => ({ ...prev, senderName: e.target.value }))
                       }
                       placeholder="Recruiter / Collaborator Name"
-                      className="w-full rounded-xl border border-slate-700/90 bg-slate-950/75 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
+                      className="w-full rounded-xl border border-[#4B2458] bg-[#16091D]/85 px-3.5 py-2.5 text-sm text-[#FFF8FF] placeholder:text-[#A995B2]/70 focus:border-[#FFD700] focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label htmlFor="enquiry-email" className="mb-1.5 block text-xs font-medium text-slate-300">
+                    <label htmlFor="enquiry-email" className="mb-1.5 block text-xs font-medium text-[#D3C5D8]">
                       Email Address
                     </label>
                     <input
@@ -262,14 +268,14 @@ export function ContactPortalSection({ profile, footer }: ContactPortalSectionPr
                         setFormState((prev) => ({ ...prev, senderEmail: e.target.value }))
                       }
                       placeholder="you@organization.com"
-                      className="w-full rounded-xl border border-slate-700/90 bg-slate-950/75 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
+                      className="w-full rounded-xl border border-[#4B2458] bg-[#16091D]/85 px-3.5 py-2.5 text-sm text-[#FFF8FF] placeholder:text-[#A995B2]/70 focus:border-[#FFD700] focus:outline-none"
                     />
                   </div>
                 </div>
 
                 <div className="grid gap-4 sm:grid-cols-3">
                   <div>
-                    <label htmlFor="enquiry-phone" className="mb-1.5 block text-xs font-medium text-slate-300">
+                    <label htmlFor="enquiry-phone" className="mb-1.5 block text-xs font-medium text-[#D3C5D8]">
                       Phone Number (Optional)
                     </label>
                     <input
@@ -280,11 +286,11 @@ export function ContactPortalSection({ profile, footer }: ContactPortalSectionPr
                         setFormState((prev) => ({ ...prev, senderPhone: e.target.value }))
                       }
                       placeholder="+91 ..."
-                      className="w-full rounded-xl border border-slate-700/90 bg-slate-950/75 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
+                      className="w-full rounded-xl border border-[#4B2458] bg-[#16091D]/85 px-3.5 py-2.5 text-sm text-[#FFF8FF] placeholder:text-[#A995B2]/70 focus:border-[#FFD700] focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label htmlFor="enquiry-type" className="mb-1.5 block text-xs font-medium text-slate-300">
+                    <label htmlFor="enquiry-type" className="mb-1.5 block text-xs font-medium text-[#D3C5D8]">
                       Opportunity Type
                     </label>
                     <select
@@ -296,7 +302,7 @@ export function ContactPortalSection({ profile, footer }: ContactPortalSectionPr
                           opportunityType: e.target.value as EnquiryPayload['opportunityType'],
                         }))
                       }
-                      className="w-full rounded-xl border border-slate-700/90 bg-slate-950/75 px-3.5 py-2.5 text-sm text-white focus:border-cyan-400 focus:outline-none"
+                      className="w-full rounded-xl border border-[#4B2458] bg-[#16091D]/85 px-3.5 py-2.5 text-sm text-[#FFF8FF] focus:border-[#FFD700] focus:outline-none"
                     >
                       <option value="Recruiter">Recruiter / Hiring</option>
                       <option value="Collaboration">Research / AI Collaboration</option>
@@ -305,7 +311,7 @@ export function ContactPortalSection({ profile, footer }: ContactPortalSectionPr
                     </select>
                   </div>
                   <div>
-                    <label htmlFor="enquiry-subject" className="mb-1.5 block text-xs font-medium text-slate-300">
+                    <label htmlFor="enquiry-subject" className="mb-1.5 block text-xs font-medium text-[#D3C5D8]">
                       Subject
                     </label>
                     <input
@@ -317,13 +323,13 @@ export function ContactPortalSection({ profile, footer }: ContactPortalSectionPr
                         setFormState((prev) => ({ ...prev, subject: e.target.value }))
                       }
                       placeholder="Role, project, or topic"
-                      className="w-full rounded-xl border border-slate-700/90 bg-slate-950/75 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
+                      className="w-full rounded-xl border border-[#4B2458] bg-[#16091D]/85 px-3.5 py-2.5 text-sm text-[#FFF8FF] placeholder:text-[#A995B2]/70 focus:border-[#FFD700] focus:outline-none"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label htmlFor="enquiry-message" className="mb-1.5 block text-xs font-medium text-slate-300">
+                  <label htmlFor="enquiry-message" className="mb-1.5 block text-xs font-medium text-[#D3C5D8]">
                     Message
                   </label>
                   <textarea
@@ -335,13 +341,13 @@ export function ContactPortalSection({ profile, footer }: ContactPortalSectionPr
                       setFormState((prev) => ({ ...prev, message: e.target.value }))
                     }
                     placeholder="Share role details, project context, or collaboration goals..."
-                    className="w-full rounded-xl border border-slate-700/90 bg-slate-950/75 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
+                    className="w-full rounded-xl border border-[#4B2458] bg-[#16091D]/85 px-3.5 py-2.5 text-sm text-[#FFF8FF] placeholder:text-[#A995B2]/70 focus:border-[#FFD700] focus:outline-none"
                   />
                 </div>
 
                 <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
                   <NeonButton type="submit" disabled={isSubmitting}>
-                    <Send className="h-4 w-4" aria-hidden="true" />
+                    <Send className="h-4 w-4 text-[#FFE58A]" aria-hidden="true" />
                     <span>{isSubmitting ? 'Transmitting...' : 'Send Enquiry'}</span>
                   </NeonButton>
 
@@ -349,11 +355,11 @@ export function ContactPortalSection({ profile, footer }: ContactPortalSectionPr
                     <p
                       role="status"
                       className={`inline-flex items-center gap-2 text-xs ${
-                        feedback.ok ? 'text-cyan-200' : 'text-rose-300'
+                        feedback.ok ? 'text-[#FFE58A]' : 'text-rose-300'
                       }`}
                     >
                       {feedback.ok ? (
-                        <CheckCircle2 className="h-4 w-4 text-cyan-400" aria-hidden="true" />
+                        <CheckCircle2 className="h-4 w-4 text-[#FFD700]" aria-hidden="true" />
                       ) : (
                         <AlertCircle className="h-4 w-4 text-rose-400" aria-hidden="true" />
                       )}

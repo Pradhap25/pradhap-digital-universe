@@ -26,7 +26,7 @@ interface SkillCategoryConfig {
   displayTitle: string;
   eyebrowTitle: string;
   description: string;
-  accent: 'cyan' | 'purple' | 'blue';
+  accent: 'gold' | 'magenta' | 'purple';
   icon: typeof Code2;
 }
 
@@ -38,7 +38,7 @@ const ORDERED_CATEGORIES: readonly SkillCategoryConfig[] = [
     eyebrowTitle: 'PROGRAMMING',
     description:
       'Core programming and database querying languages used for ML pipelines, analytics, and backend engineering.',
-    accent: 'cyan',
+    accent: 'gold',
     icon: Code2,
   },
   {
@@ -48,7 +48,7 @@ const ORDERED_CATEGORIES: readonly SkillCategoryConfig[] = [
     eyebrowTitle: 'AI & MACHINE LEARNING',
     description:
       'Machine learning algorithms, neural network architectures, and computer vision models for detection and classification.',
-    accent: 'purple',
+    accent: 'magenta',
     icon: BrainCircuit,
   },
   {
@@ -58,7 +58,7 @@ const ORDERED_CATEGORIES: readonly SkillCategoryConfig[] = [
     eyebrowTitle: 'GENERATIVE AI & LLM',
     description:
       'Foundation language models, prompt engineering, retrieval-augmented generation, and structured context workflows.',
-    accent: 'blue',
+    accent: 'purple',
     icon: Sparkles,
   },
   {
@@ -68,7 +68,7 @@ const ORDERED_CATEGORIES: readonly SkillCategoryConfig[] = [
     eyebrowTitle: 'DATA SCIENCE & ANALYTICS',
     description:
       'Data preprocessing, exploratory analysis, statistical visualization, relational databases, and interactive BI reporting.',
-    accent: 'cyan',
+    accent: 'gold',
     icon: BarChart3,
   },
   {
@@ -78,7 +78,7 @@ const ORDERED_CATEGORIES: readonly SkillCategoryConfig[] = [
     eyebrowTitle: 'CLOUD & AUTOMATION',
     description:
       'Cloud services, enterprise workflow automation, low-code tooling, and project-based cloud deployments.',
-    accent: 'purple',
+    accent: 'magenta',
     icon: Cloud,
   },
   {
@@ -88,7 +88,7 @@ const ORDERED_CATEGORIES: readonly SkillCategoryConfig[] = [
     eyebrowTitle: 'BACKEND & DEPLOYMENT',
     description:
       'API services, Python web frameworks, version control, containerization, and interactive application deployment.',
-    accent: 'blue',
+    accent: 'purple',
     icon: Server,
   },
 ];
@@ -146,35 +146,35 @@ const ACCENT_STYLES: Record<
     barFill: string;
   }
 > = {
-  cyan: {
-    eyebrow: 'text-cyan-300',
-    lineClass: 'from-cyan-400/75 via-blue-500/40 to-transparent',
-    iconBox: 'border-cyan-400/35 bg-cyan-500/12 text-cyan-300',
+  gold: {
+    eyebrow: 'text-[#FFD700]',
+    lineClass: 'from-[#FFD700]/80 via-[#F000D0]/45 to-transparent',
+    iconBox: 'border-[#FFD700]/45 bg-[#A67C00]/20 text-[#FFD700]',
     badgeBorder:
-      'border-slate-700/85 bg-slate-950/70 text-slate-100 hover:border-cyan-400/55 hover:bg-cyan-500/10',
-    badgeDot: 'bg-cyan-400',
-    progressItem: 'border-cyan-400 bg-cyan-500/5 text-white',
-    barFill: 'bg-cyan-400',
+      'border-[#4B2458] bg-[#190D22]/85 text-[#FFF8FF] hover:border-[#FFD700]/60 hover:bg-[#24102D]',
+    badgeDot: 'bg-[#FFD700]',
+    progressItem: 'border-[#FFD700] bg-[#A67C00]/12 text-[#FFF8FF]',
+    barFill: 'bg-[#FFD700]',
+  },
+  magenta: {
+    eyebrow: 'text-[#FF4DE1]',
+    lineClass: 'from-[#F000D0]/80 via-[#650078]/45 to-transparent',
+    iconBox: 'border-[#F000D0]/45 bg-[#D000B5]/18 text-[#FF4DE1]',
+    badgeBorder:
+      'border-[#4B2458] bg-[#190D22]/85 text-[#FFF8FF] hover:border-[#F000D0]/60 hover:bg-[#24102D]',
+    badgeDot: 'bg-[#F000D0]',
+    progressItem: 'border-[#F000D0] bg-[#D000B5]/15 text-[#FFF8FF]',
+    barFill: 'bg-[#F000D0]',
   },
   purple: {
-    eyebrow: 'text-purple-300',
-    lineClass: 'from-purple-400/75 via-cyan-400/40 to-transparent',
-    iconBox: 'border-purple-400/35 bg-purple-500/12 text-purple-300',
+    eyebrow: 'text-[#C77DFF]',
+    lineClass: 'from-[#C77DFF]/80 via-[#D000B5]/45 to-transparent',
+    iconBox: 'border-[#C77DFF]/45 bg-[#650078]/28 text-[#C77DFF]',
     badgeBorder:
-      'border-slate-700/85 bg-slate-950/70 text-slate-100 hover:border-purple-400/55 hover:bg-purple-500/10',
-    badgeDot: 'bg-purple-400',
-    progressItem: 'border-purple-400 bg-purple-500/5 text-white',
-    barFill: 'bg-purple-400',
-  },
-  blue: {
-    eyebrow: 'text-blue-300',
-    lineClass: 'from-blue-400/75 via-purple-400/40 to-transparent',
-    iconBox: 'border-blue-400/35 bg-blue-500/12 text-blue-300',
-    badgeBorder:
-      'border-slate-700/85 bg-slate-950/70 text-slate-100 hover:border-blue-400/55 hover:bg-blue-500/10',
-    badgeDot: 'bg-blue-400',
-    progressItem: 'border-blue-400 bg-blue-500/5 text-white',
-    barFill: 'bg-blue-400',
+      'border-[#4B2458] bg-[#190D22]/85 text-[#FFF8FF] hover:border-[#C77DFF]/60 hover:bg-[#24102D]',
+    badgeDot: 'bg-[#C77DFF]',
+    progressItem: 'border-[#C77DFF] bg-[#650078]/20 text-[#FFF8FF]',
+    barFill: 'bg-[#C77DFF]',
   },
 };
 
@@ -231,16 +231,16 @@ export function SkillsUniverseSection({
       <div className="grid gap-6 lg:grid-cols-12 lg:gap-12">
         {/* LEFT COLUMN — Sticky Section Anchor & Informational Scroll Progress */}
         <aside className="pt-24 pb-4 lg:sticky lg:top-0 lg:col-span-4 lg:flex lg:h-[100svh] lg:flex-col lg:justify-center lg:py-0">
-          <p className="font-mono text-xs uppercase tracking-[0.24em] text-cyan-400">
+          <p className="font-mono text-xs uppercase tracking-[0.24em] text-[#FFD700]">
             08 // Skills
           </p>
           <h2
             id="skills-heading"
-            className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl"
+            className="mt-2 text-3xl font-bold tracking-tight text-[#FFF8FF] sm:text-4xl"
           >
             Skills
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+          <p className="mt-3 text-sm leading-relaxed text-[#D3C5D8] sm:text-base">
             Technologies, tools, and frameworks I use across AI, Machine
             Learning, Generative AI, Data Science, and Software Development.
           </p>
@@ -250,7 +250,7 @@ export function SkillsUniverseSection({
               {/* Mobile / Tablet Compact Progress Readout */}
               <div
                 aria-label="Skill category scroll progress"
-                className="mt-6 rounded-xl border border-slate-800/90 bg-slate-950/65 px-4 py-3 lg:hidden"
+                className="mt-6 rounded-xl border border-[#4B2458] bg-[#190D22]/85 px-4 py-3 lg:hidden"
               >
                 <div className="flex items-center justify-between font-mono text-xs">
                   <span
@@ -275,7 +275,7 @@ export function SkillsUniverseSection({
                     return (
                       <div
                         key={meta.key}
-                        className="h-1 overflow-hidden rounded-full bg-slate-800"
+                        className="h-1 overflow-hidden rounded-full bg-[#24102D]"
                       >
                         <div
                           className={cn(
@@ -308,7 +308,7 @@ export function SkillsUniverseSection({
                         'flex items-center justify-between border-l-2 py-2.5 pl-4 pr-3 text-sm font-medium transition-all duration-200',
                         isActive
                           ? style.progressItem
-                          : 'border-slate-800 text-slate-400',
+                          : 'border-[#4B2458]/70 text-[#A995B2]',
                       )}
                     >
                       <span className="truncate">
@@ -317,7 +317,7 @@ export function SkillsUniverseSection({
                         </span>
                         {meta.displayTitle}
                       </span>
-                      <span className="ml-2 shrink-0 font-mono text-[11px] opacity-65">
+                      <span className="ml-2 shrink-0 font-mono text-[11px] opacity-70">
                         {items.length}
                       </span>
                     </div>
@@ -332,7 +332,7 @@ export function SkillsUniverseSection({
         <div className="lg:col-span-8">
           {totalCount === 0 ? (
             <div className="flex min-h-[50svh] items-center">
-              <p className="text-sm text-slate-400">No skills published yet.</p>
+              <p className="text-sm text-[#A995B2]">No skills published yet.</p>
             </div>
           ) : (
             groupedCategories.map(({ meta, items }, idx) => {
@@ -384,11 +384,11 @@ export function SkillsUniverseSection({
                         </p>
                       </div>
 
-                      <span className="rounded-full border border-slate-800 bg-slate-950/70 px-3 py-1 font-mono text-xs text-slate-300">
+                      <span className="rounded-full border border-[#4B2458] bg-[#190D22]/85 px-3 py-1 font-mono text-xs text-[#D3C5D8]">
                         <span className={style.eyebrow}>
                           {displayNumber} / {totalFormatted}
                         </span>
-                        <span className="mx-1.5 text-slate-600" aria-hidden="true">
+                        <span className="mx-1.5 text-[#4B2458]" aria-hidden="true">
                           &bull;
                         </span>
                         {items.length} {items.length === 1 ? 'Skill' : 'Skills'}
@@ -397,7 +397,7 @@ export function SkillsUniverseSection({
 
                     <h3
                       id={`skill-cat-${meta.code}`}
-                      className="mt-5 text-2xl font-bold tracking-tight text-white sm:text-4xl"
+                      className="mt-5 text-2xl font-bold tracking-tight text-[#FFF8FF] sm:text-4xl"
                     >
                       {meta.displayTitle}
                     </h3>
@@ -410,7 +410,7 @@ export function SkillsUniverseSection({
                       )}
                     />
 
-                    <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-[17px] sm:leading-8">
+                    <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#D3C5D8] sm:text-[17px] sm:leading-8">
                       {meta.description}
                     </p>
 
