@@ -143,42 +143,75 @@ export interface CaseStudyWorkflowStep {
   step: string;
   title: string;
   description: string;
+  highlights?: string[];
+  note?: string;
 }
 
 export interface CaseStudyArchitectureBranch {
   label: string;
+  subItems?: string[];
   accent?: 'cyan' | 'blue' | 'purple';
 }
 
 export type CaseStudyArchitectureNode =
   | {
       type: 'single';
+      layerLabel?: string;
       title: string;
       subtitle?: string;
+      subItems?: string[];
       accent?: 'cyan' | 'blue' | 'purple';
     }
   | {
       type: 'split';
-      title: string;
+      layerLabel?: string;
+      title?: string;
       branches: CaseStudyArchitectureBranch[];
+      accent?: 'cyan' | 'blue' | 'purple';
+    }
+  | {
+      type: 'chain';
+      layerLabel?: string;
+      steps: string[];
       accent?: 'cyan' | 'blue' | 'purple';
     };
 
+export interface CaseStudyChatbotExample {
+  userMessage: string;
+  assistantIntro: string;
+  assistantPoints: string[];
+}
+
+export interface CaseStudyChatbotPreview {
+  title: string;
+  description: string;
+  disclaimer: string;
+  examples: CaseStudyChatbotExample[];
+}
+
 export interface ProjectCaseStudy {
   shortDescription?: string;
+  problemHeading?: string;
   problemStatement?: string;
   problemImportance?: string;
   problemParagraphs?: string[];
   problemChallengesTitle?: string;
   problemChallenges?: string[];
+  whatIBuiltHeading?: string;
   whatIBuilt?: string;
+  whatIBuiltParagraphs?: string[];
+  implementationGroupsTitle?: string;
   implementationGroups?: CaseStudyFeatureGroup[];
   featuresAndImplementation?: string[];
+  solutionHeading?: string;
   solutionOverview?: string;
+  solutionParagraphs?: string[];
   workflowSteps?: CaseStudyWorkflowStep[];
   expectedBenefitsTitle?: string;
   expectedBenefits?: string[];
   workflowAndOutcome?: string;
+  chatbotPreview?: CaseStudyChatbotPreview;
+  architectureHeading?: string;
   architectureSummary?: string;
   architectureDiagramUrl?: string;
   architectureStages?: string[];

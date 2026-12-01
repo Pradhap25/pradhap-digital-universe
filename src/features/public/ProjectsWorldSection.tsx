@@ -1,10 +1,11 @@
 import { motion } from 'framer-motion';
-import { ArrowDown } from 'lucide-react';
+import { ArrowDown, Bot, User } from 'lucide-react';
 import { useState } from 'react';
 import { cn } from '@/components/ui/cn';
 import { useReducedMotionPref } from '@/hooks/useReducedMotionPref';
 import type {
   CaseStudyArchitectureNode,
+  CaseStudyChatbotPreview,
   ProjectItem,
 } from '@/types/portfolio';
 
@@ -28,6 +29,15 @@ function cleanList(items?: string[]): string[] {
   return (items ?? []).map((item) => item.trim()).filter((item) => item.length > 0);
 }
 
+function ArchitectureLayerTag({ label }: { label?: string }) {
+  if (!label) return null;
+  return (
+    <span className="mb-2 inline-block rounded-full border border-slate-700/80 bg-slate-900/90 px-3 py-0.5 font-mono text-[10px] uppercase tracking-[0.2em] text-slate-300">
+      {label}
+    </span>
+  );
+}
+
 function ArchitectureFlowDiagram({
   nodes,
 }: {
@@ -41,13 +51,16 @@ function ArchitectureFlowDiagram({
       {nodes.map((node, idx) => {
         const accent = node.accent ?? 'cyan';
         const showConnectorAfter = idx < nodes.length - 1;
+        const keyBase = `${idx}-${node.layerLabel ?? node.type}`;
 
         return (
-          <div key={`${idx}-${node.title}`} className="flex w-full flex-col items-center">
+          <div key={keyBase} className="flex w-full flex-col items-center">
+            <ArchitectureLayerTag label={node.layerLabel} />
+
             {node.type === 'single' ? (
               <div
                 className={cn(
-                  'w-full max-w-md rounded-xl border px-4 py-3 text-center',
+                  'w-full max-w-xl rounded-xl border px-4 py-3 text-center',
                   ACCENT_STYLES[accent],
                 )}
               >
@@ -57,39 +70,89 @@ function ArchitectureFlowDiagram({
                     {node.subtitle}
                   </p>
                 ) : null}
+                {node.subItems && node.subItems.length > 0 ? (
+                  <div className="mt-3 flex flex-wrap justify-center gap-2">
+                    {node.subItems.map((item) => (
+                      <span
+                        key={item}
+                        className="rounded-lg border border-slate-700/80 bg-slate-950/75 px-2.5 py-1 text-xs text-slate-200"
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
+            ) : node.type === 'chain' ? (
+              <div className="flex w-full max-w-md flex-col items-center">
+                {node.steps.map((step, stepIdx) => (
+                  <div key={step} className="flex w-full flex-col items-center">
+                    <div
+                      className={cn(
+                        'w-full rounded-xl border px-4 py-2.5 text-center text-xs font-medium text-white sm:text-sm',
+                        ACCENT_STYLES[accent],
+                      )}
+                    >
+                      {step}
+                    </div>
+                    {stepIdx < node.steps.length - 1 ? (
+                      <div className="flex flex-col items-center py-1 text-cyan-400/75" aria-hidden="true">
+                        <div className="h-2 w-px bg-slate-600" />
+                        <ArrowDown className="h-3 w-3" />
+                      </div>
+                    ) : null}
+                  </div>
+                ))}
               </div>
             ) : (
               <div className="flex w-full max-w-2xl flex-col items-center">
-                <div
-                  className={cn(
-                    'w-full max-w-md rounded-xl border px-4 py-2.5 text-center',
-                    ACCENT_STYLES[accent],
-                  )}
-                >
-                  <p className="text-sm font-semibold text-white">{node.title}</p>
-                </div>
+                {node.title ? (
+                  <>
+                    <div
+                      className={cn(
+                        'w-full max-w-md rounded-xl border px-4 py-2.5 text-center',
+                        ACCENT_STYLES[accent],
+                      )}
+                    >
+                      <p className="text-sm font-semibold text-white">{node.title}</p>
+                    </div>
+                    <div className="flex h-5 w-full max-w-md items-start justify-center" aria-hidden="true">
+                      <div className="h-2.5 w-px bg-slate-600" />
+                    </div>
+                    <div
+                      className="hidden h-px w-[52%] bg-gradient-to-r from-cyan-400/50 via-slate-600 to-purple-400/50 sm:block"
+                      aria-hidden="true"
+                    />
+                  </>
+                ) : null}
 
-                {/* Top-to-bottom dual branch connectors */}
-                <div className="flex h-5 w-full max-w-md items-start justify-center" aria-hidden="true">
-                  <div className="h-2.5 w-px bg-slate-600" />
-                </div>
-                <div
-                  className="hidden h-px w-[52%] bg-gradient-to-r from-cyan-400/50 via-slate-600 to-purple-400/50 sm:block"
-                  aria-hidden="true"
-                />
                 <div className="grid w-full gap-3 pt-1 sm:grid-cols-2 sm:gap-4 sm:pt-0">
                   {node.branches.map((branch) => {
                     const branchAccent = branch.accent ?? accent;
                     return (
                       <div key={branch.label} className="flex flex-col items-center">
-                        <div className="hidden h-3 w-px bg-slate-600 sm:block" aria-hidden="true" />
+                        {node.title ? (
+                          <div className="hidden h-3 w-px bg-slate-600 sm:block" aria-hidden="true" />
+                        ) : null}
                         <div
                           className={cn(
-                            'w-full rounded-xl border px-3.5 py-2.5 text-center text-xs font-medium sm:text-sm',
+                            'w-full rounded-xl border px-3.5 py-3 text-center',
                             ACCENT_STYLES[branchAccent],
                           )}
                         >
-                          {branch.label}
+                          <p className="text-xs font-semibold text-white sm:text-sm">
+                            {branch.label}
+                          </p>
+                          {branch.subItems && branch.subItems.length > 0 ? (
+                            <ul className="mt-2.5 space-y-1.5 border-t border-slate-700/60 pt-2.5 text-left text-xs text-slate-300">
+                              {branch.subItems.map((subItem) => (
+                                <li key={subItem} className="flex items-start gap-2">
+                                  <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-cyan-400" />
+                                  <span>{subItem}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          ) : null}
                         </div>
                       </div>
                     );
@@ -99,7 +162,7 @@ function ArchitectureFlowDiagram({
             )}
 
             {showConnectorAfter ? (
-              <div className="flex flex-col items-center py-1.5 text-cyan-400/80" aria-hidden="true">
+              <div className="flex flex-col items-center py-2 text-cyan-400/80" aria-hidden="true">
                 <div className="h-3 w-px bg-slate-600" />
                 <ArrowDown className="h-3.5 w-3.5" />
               </div>
@@ -107,6 +170,69 @@ function ArchitectureFlowDiagram({
           </div>
         );
       })}
+    </div>
+  );
+}
+
+function ChatbotFeaturePreview({ preview }: { preview: CaseStudyChatbotPreview }) {
+  return (
+    <div className="mt-6 rounded-2xl border border-purple-400/30 bg-slate-950/75 p-5 sm:p-6">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h4 className="text-base font-semibold text-white sm:text-lg">{preview.title}</h4>
+        <span className="rounded-full border border-cyan-400/35 bg-cyan-500/10 px-3 py-0.5 font-mono text-[10px] uppercase tracking-widest text-cyan-200">
+          Illustrative Preview
+        </span>
+      </div>
+
+      <p className="mt-2 text-xs leading-relaxed text-slate-300 sm:text-sm">
+        {preview.description}
+      </p>
+      <p className="mt-2 font-mono text-[11px] text-purple-300/90">
+        {preview.disclaimer}
+      </p>
+
+      <div className="mt-5 space-y-5">
+        {preview.examples.map((example) => (
+          <div
+            key={example.userMessage}
+            className="space-y-3 rounded-xl border border-slate-800/90 bg-slate-900/55 p-4"
+          >
+            {/* User Bubble */}
+            <div className="flex items-start justify-end gap-2.5">
+              <div className="max-w-md rounded-xl border border-blue-400/35 bg-blue-500/10 px-3.5 py-2.5 text-xs text-blue-100 sm:text-sm">
+                <p className="mb-1 font-mono text-[10px] uppercase tracking-wider text-blue-300">
+                  User (Example)
+                </p>
+                <p>&ldquo;{example.userMessage}&rdquo;</p>
+              </div>
+              <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-blue-400/30 bg-blue-500/15 text-blue-300">
+                <User className="h-3.5 w-3.5" aria-hidden="true" />
+              </span>
+            </div>
+
+            {/* AI Assistant Bubble */}
+            <div className="flex items-start gap-2.5">
+              <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-cyan-400/30 bg-cyan-500/15 text-cyan-300">
+                <Bot className="h-3.5 w-3.5" aria-hidden="true" />
+              </span>
+              <div className="max-w-lg rounded-xl border border-cyan-400/25 bg-slate-950/80 px-3.5 py-2.5 text-xs text-slate-200 sm:text-sm">
+                <p className="mb-1 font-mono text-[10px] uppercase tracking-wider text-cyan-300">
+                  AI Assistant (Illustrative Output)
+                </p>
+                <p className="text-slate-200">{example.assistantIntro}</p>
+                <ul className="mt-2 space-y-1 text-slate-300">
+                  {example.assistantPoints.map((point) => (
+                    <li key={point} className="flex items-start gap-2">
+                      <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-purple-400" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
@@ -141,6 +267,7 @@ export function ProjectsWorldSection({
   const cs = activeProject.caseStudy;
   const shortDescription = cleanText(cs?.shortDescription);
 
+  const problemHeading = cleanText(cs?.problemHeading);
   const problemParagraphs =
     cleanList(cs?.problemParagraphs).length > 0
       ? cleanList(cs?.problemParagraphs)
@@ -150,16 +277,27 @@ export function ProjectsWorldSection({
   const problemChallengesTitle = cleanText(cs?.problemChallengesTitle);
   const problemChallenges = cleanList(cs?.problemChallenges);
 
-  const whatIBuiltIntro = cleanText(cs?.whatIBuilt);
+  const whatIBuiltHeading = cleanText(cs?.whatIBuiltHeading);
+  const whatIBuiltParagraphs =
+    cleanList(cs?.whatIBuiltParagraphs).length > 0
+      ? cleanList(cs?.whatIBuiltParagraphs)
+      : [cleanText(cs?.whatIBuilt)].filter((item): item is string => item !== null);
+  const implementationGroupsTitle = cleanText(cs?.implementationGroupsTitle);
   const implementationGroups = cs?.implementationGroups ?? [];
   const legacyFeatures = cleanList(cs?.featuresAndImplementation);
 
-  const solutionOverview = cleanText(cs?.solutionOverview);
+  const solutionHeading = cleanText(cs?.solutionHeading);
+  const solutionParagraphs =
+    cleanList(cs?.solutionParagraphs).length > 0
+      ? cleanList(cs?.solutionParagraphs)
+      : [cleanText(cs?.solutionOverview)].filter((item): item is string => item !== null);
   const workflowSteps = cs?.workflowSteps ?? [];
   const expectedBenefitsTitle = cleanText(cs?.expectedBenefitsTitle);
   const expectedBenefits = cleanList(cs?.expectedBenefits);
   const workflowOutcome = cleanText(cs?.workflowAndOutcome);
+  const chatbotPreview = cs?.chatbotPreview;
 
+  const archHeading = cleanText(cs?.architectureHeading);
   const archSummary = cleanText(cs?.architectureSummary);
   const archDiagramUrl = cleanText(cs?.architectureDiagramUrl);
   const archStages = cleanList(cs?.architectureStages);
@@ -260,7 +398,7 @@ export function ProjectsWorldSection({
           <motion.article
             initial={reducedMotion ? false : { opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.2 }}
+            viewport={{ once: false, amount: 0.15 }}
             transition={{ duration: 0.4, ease: 'easeOut' }}
             className="flex min-h-[55svh] flex-col justify-center pt-4 pb-16 lg:min-h-[100svh] lg:py-24"
           >
@@ -279,6 +417,11 @@ export function ProjectsWorldSection({
                 <p className="font-mono text-xs uppercase tracking-[0.22em] text-cyan-300">
                   01 — Problem Statement
                 </p>
+                {problemHeading ? (
+                  <h4 className="mt-2 text-lg font-semibold text-white sm:text-xl">
+                    {problemHeading}
+                  </h4>
+                ) : null}
                 <div
                   aria-hidden="true"
                   className="mt-3 h-px w-24 bg-gradient-to-r from-cyan-400/75 via-blue-500/40 to-transparent"
@@ -293,14 +436,17 @@ export function ProjectsWorldSection({
                     {problemChallenges.length > 0 ? (
                       <div className="pt-2">
                         {problemChallengesTitle ? (
-                          <p className="mb-2.5 font-mono text-xs uppercase tracking-[0.18em] text-cyan-300">
+                          <p className="mb-3 font-mono text-xs uppercase tracking-[0.18em] text-cyan-300">
                             {problemChallengesTitle}
                           </p>
                         ) : null}
-                        <ul className="space-y-2">
+                        <ul className="grid gap-2.5 sm:grid-cols-2">
                           {problemChallenges.map((challenge) => (
-                            <li key={challenge} className="flex items-start gap-2.5">
-                              <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400" />
+                            <li
+                              key={challenge}
+                              className="flex items-start gap-2.5 rounded-xl border border-slate-800/80 bg-slate-950/50 px-3.5 py-2.5 text-xs text-slate-200 sm:text-sm"
+                            >
+                              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400" />
                               <span>{challenge}</span>
                             </li>
                           ))}
@@ -319,7 +465,7 @@ export function ProjectsWorldSection({
           <motion.article
             initial={reducedMotion ? false : { opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.2 }}
+            viewport={{ once: false, amount: 0.15 }}
             transition={{ duration: 0.45, ease: 'easeOut' }}
             className="flex min-h-[75svh] snap-start flex-col justify-center py-16 sm:min-h-[82svh] lg:min-h-[100svh] lg:py-24"
           >
@@ -327,39 +473,55 @@ export function ProjectsWorldSection({
               <p className="font-mono text-xs uppercase tracking-[0.22em] text-blue-300">
                 02 — What I Built
               </p>
+              {whatIBuiltHeading ? (
+                <h4 className="mt-2 text-lg font-semibold text-white sm:text-xl">
+                  {whatIBuiltHeading}
+                </h4>
+              ) : null}
               <div
                 aria-hidden="true"
                 className="mt-3 h-px w-24 bg-gradient-to-r from-blue-400/75 via-cyan-400/40 to-transparent"
               />
 
-              {whatIBuiltIntro || implementationGroups.length > 0 || legacyFeatures.length > 0 ? (
+              {whatIBuiltParagraphs.length > 0 ||
+              implementationGroups.length > 0 ||
+              legacyFeatures.length > 0 ? (
                 <div className="mt-5 space-y-6">
-                  {whatIBuiltIntro ? (
-                    <p className="text-sm leading-relaxed text-slate-200 sm:text-base sm:leading-7">
-                      {whatIBuiltIntro}
-                    </p>
+                  {whatIBuiltParagraphs.length > 0 ? (
+                    <div className="space-y-3 text-sm leading-relaxed text-slate-200 sm:text-base sm:leading-7">
+                      {whatIBuiltParagraphs.map((paragraph) => (
+                        <p key={paragraph}>{paragraph}</p>
+                      ))}
+                    </div>
                   ) : null}
 
                   {implementationGroups.length > 0 ? (
-                    <div className="grid gap-4 sm:grid-cols-2">
-                      {implementationGroups.map((group) => (
-                        <div
-                          key={group.title}
-                          className="rounded-xl border border-slate-800/90 bg-slate-950/60 p-4 backdrop-blur-sm"
-                        >
-                          <h4 className="text-sm font-semibold text-cyan-200">
-                            {group.title}
-                          </h4>
-                          <ul className="mt-2.5 space-y-2 text-xs leading-relaxed text-slate-300 sm:text-sm">
-                            {group.items.map((item) => (
-                              <li key={item} className="flex items-start gap-2">
-                                <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-blue-400" />
-                                <span>{item}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      ))}
+                    <div className="space-y-3">
+                      {implementationGroupsTitle ? (
+                        <p className="font-mono text-xs uppercase tracking-[0.18em] text-blue-300">
+                          {implementationGroupsTitle}
+                        </p>
+                      ) : null}
+                      <div className="grid gap-4 sm:grid-cols-2">
+                        {implementationGroups.map((group) => (
+                          <div
+                            key={group.title}
+                            className="rounded-xl border border-slate-800/90 bg-slate-950/60 p-4 backdrop-blur-sm"
+                          >
+                            <h5 className="text-sm font-semibold text-cyan-200">
+                              {group.title}
+                            </h5>
+                            <ul className="mt-2.5 space-y-2 text-xs leading-relaxed text-slate-300 sm:text-sm">
+                              {group.items.map((item) => (
+                                <li key={item} className="flex items-start gap-2">
+                                  <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-blue-400" />
+                                  <span>{item}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
+                      </div>
                     </div>
                   ) : null}
 
@@ -384,7 +546,7 @@ export function ProjectsWorldSection({
           <motion.article
             initial={reducedMotion ? false : { opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.2 }}
+            viewport={{ once: false, amount: 0.12 }}
             transition={{ duration: 0.45, ease: 'easeOut' }}
             className="flex min-h-[75svh] snap-start flex-col justify-center py-16 sm:min-h-[82svh] lg:min-h-[100svh] lg:py-24"
           >
@@ -392,20 +554,28 @@ export function ProjectsWorldSection({
               <p className="font-mono text-xs uppercase tracking-[0.22em] text-purple-300">
                 03 — Solution
               </p>
+              {solutionHeading ? (
+                <h4 className="mt-2 text-lg font-semibold text-white sm:text-xl">
+                  {solutionHeading}
+                </h4>
+              ) : null}
               <div
                 aria-hidden="true"
                 className="mt-3 h-px w-24 bg-gradient-to-r from-purple-400/75 via-blue-400/40 to-transparent"
               />
 
-              {solutionOverview ||
+              {solutionParagraphs.length > 0 ||
               workflowSteps.length > 0 ||
               expectedBenefits.length > 0 ||
-              workflowOutcome ? (
+              workflowOutcome ||
+              chatbotPreview ? (
                 <div className="mt-5 space-y-6">
-                  {solutionOverview ? (
-                    <p className="text-sm leading-relaxed text-slate-200 sm:text-base sm:leading-7">
-                      {solutionOverview}
-                    </p>
+                  {solutionParagraphs.length > 0 ? (
+                    <div className="space-y-3 text-sm leading-relaxed text-slate-200 sm:text-base sm:leading-7">
+                      {solutionParagraphs.map((paragraph) => (
+                        <p key={paragraph}>{paragraph}</p>
+                      ))}
+                    </div>
                   ) : null}
 
                   {workflowSteps.length > 0 ? (
@@ -425,6 +595,21 @@ export function ProjectsWorldSection({
                             <p className="mt-1 text-xs leading-relaxed text-slate-300 sm:text-sm">
                               {step.description}
                             </p>
+                            {step.highlights && step.highlights.length > 0 ? (
+                              <ul className="mt-2 space-y-1 text-xs text-slate-300 sm:text-sm">
+                                {step.highlights.map((bullet) => (
+                                  <li key={bullet} className="flex items-start gap-2">
+                                    <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-cyan-400" />
+                                    <span>{bullet}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            ) : null}
+                            {step.note ? (
+                              <p className="mt-2 font-mono text-[11px] text-slate-400">
+                                {step.note}
+                              </p>
+                            ) : null}
                           </div>
                         ))}
                       </div>
@@ -438,7 +623,7 @@ export function ProjectsWorldSection({
                           {expectedBenefitsTitle}
                         </p>
                       ) : null}
-                      <ul className="space-y-2 text-sm text-slate-300">
+                      <ul className="grid gap-2 text-sm text-slate-300 sm:grid-cols-2">
                         {expectedBenefits.map((benefit) => (
                           <li key={benefit} className="flex items-start gap-2.5">
                             <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-purple-400" />
@@ -454,6 +639,10 @@ export function ProjectsWorldSection({
                       {workflowOutcome}
                     </p>
                   ) : null}
+
+                  {chatbotPreview ? (
+                    <ChatbotFeaturePreview preview={chatbotPreview} />
+                  ) : null}
                 </div>
               ) : (
                 <div className="mt-6 min-h-[10rem]" />
@@ -465,7 +654,7 @@ export function ProjectsWorldSection({
           <motion.article
             initial={reducedMotion ? false : { opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.2 }}
+            viewport={{ once: false, amount: 0.12 }}
             transition={{ duration: 0.45, ease: 'easeOut' }}
             className="flex min-h-[75svh] snap-start flex-col justify-center py-16 sm:min-h-[82svh] lg:min-h-[100svh] lg:py-24"
           >
@@ -473,6 +662,11 @@ export function ProjectsWorldSection({
               <p className="font-mono text-xs uppercase tracking-[0.22em] text-cyan-300">
                 04 — System Architecture
               </p>
+              {archHeading ? (
+                <h4 className="mt-2 text-lg font-semibold text-white sm:text-xl">
+                  {archHeading}
+                </h4>
+              ) : null}
               <div
                 aria-hidden="true"
                 className="mt-3 h-px w-24 bg-gradient-to-r from-cyan-400/75 via-purple-400/40 to-transparent"

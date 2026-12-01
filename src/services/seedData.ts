@@ -480,15 +480,260 @@ export const portfolioSeedData: PortfolioData = {
         'Enabled semantic resume search and contextual Q&A with reduced hallucinations.',
       ],
       caseStudy: {
-        problemStatement: '',
-        problemImportance: '',
-        whatIBuilt: '',
-        featuresAndImplementation: [],
-        solutionOverview: '',
-        workflowAndOutcome: '',
-        architectureSummary: '',
-        architectureDiagramUrl: '',
-        architectureStages: [],
+        shortDescription:
+          'This project demonstrates practical exploration of Artificial Intelligence, Machine Learning, Large Language Models, Retrieval-Augmented Generation (RAG), and model fine-tuning.',
+        problemHeading: 'Understanding Job Requirements and Improving Resume Alignment',
+        problemParagraphs: [
+          'Job seekers often struggle to understand how well their resumes align with specific job descriptions.',
+          'Recruiters expect candidates to possess specific technical skills, qualifications, and competencies. However, candidates may find it difficult to identify missing skills, understand job-specific expectations, and modify their resumes accordingly.',
+          'Additionally, preparing for unfamiliar technical requirements without a structured learning roadmap can be time-consuming.',
+          'The objective of this project is to develop an AI-powered system that analyzes resumes against job descriptions and provides personalized resume improvement suggestions through an intelligent conversational assistant.',
+        ],
+        problemChallengesTitle: 'Key Challenges',
+        problemChallenges: [
+          'Difficulty understanding recruiter expectations.',
+          'Identifying missing and underrepresented skills.',
+          'Understanding resume and Job Description alignment.',
+          'Improving resume content for specific job opportunities.',
+          'Identifying relevant technical topics to learn.',
+          'Planning preparation timelines effectively.',
+        ],
+        whatIBuiltHeading: 'An AI-Powered Resume Analysis and Career Assistance System',
+        whatIBuiltParagraphs: [
+          'I developed a RAG-Based Resume Parser and Intelligent Chatbot to explore and apply AI/ML concepts to a practical career-assistance problem.',
+          'The system combines resume parsing, job-description understanding, context-aware AI responses, and personalized learning recommendations.',
+          'My development approach focuses on experimenting with pre-trained AI models, exploring fine-tuning techniques, and applying Retrieval-Augmented Generation to improve contextual responses.',
+        ],
+        implementationGroupsTitle: 'Core Components',
+        implementationGroups: [
+          {
+            title: 'A. Resume Parser',
+            items: [
+              'Allows candidates to upload their resumes.',
+              'Extracts relevant resume information.',
+              'Identifies skills, qualifications, and experience.',
+              'Organizes extracted information for further analysis.',
+            ],
+          },
+          {
+            title: 'B. Job Description Analysis',
+            items: [
+              'Accepts recruiter-provided Job Descriptions.',
+              'Identifies required technical and non-technical skills.',
+              'Extracts important qualifications and role expectations.',
+              'Prepares job requirements for comparison with resume information.',
+            ],
+          },
+          {
+            title: 'C. RAG-Based Processing',
+            items: [
+              'Uses Retrieval-Augmented Generation for context-aware AI responses.',
+              'Retrieves relevant information from available resume and job-related context.',
+              'Uses the retrieved context to support relevant response generation.',
+              'Explores pre-trained model usage and fine-tuning experimentation.',
+            ],
+          },
+          {
+            title: 'D. Intelligent Chatbot',
+            items: [
+              'Provides conversational interaction with candidates.',
+              'Answers questions based on resume and job-description context.',
+              'Explains missing or underrepresented skills.',
+              'Suggests resume improvement opportunities.',
+              'Provides personalized learning recommendations.',
+              'Generates structured preparation plans with estimated timelines.',
+            ],
+          },
+        ],
+        solutionHeading: 'From Resume Upload to Personalized Career Guidance',
+        solutionParagraphs: [
+          'The system connects candidate resume information with recruiter-provided job requirements to generate personalized recommendations.',
+          'Instead of simply extracting resume information, the solution helps candidates understand their suitability for a target role, identify skill gaps, improve resume content, and plan their preparation.',
+        ],
+        workflowSteps: [
+          {
+            step: 'Step 01 – Resume Upload',
+            title: 'Resume Upload',
+            description:
+              'The candidate uploads an existing resume. The system extracts relevant information, including skills, qualifications, and experience.',
+          },
+          {
+            step: 'Step 02 – Job Description Input',
+            title: 'Job Description Input',
+            description:
+              'The candidate provides the target Job Description. The system identifies the required skills, qualifications, and role-specific expectations.',
+          },
+          {
+            step: 'Step 03 – Resume and Job Matching',
+            title: 'Resume and Job Matching',
+            description:
+              'The extracted resume information is compared with the identified job requirements. The system highlights:',
+            highlights: [
+              'Matching skills.',
+              'Missing skills.',
+              'Underrepresented skills.',
+              'Areas that may require improvement.',
+            ],
+          },
+          {
+            step: 'Step 04 – RAG-Based Context Processing',
+            title: 'RAG-Based Context Processing',
+            description:
+              "Relevant resume and job-description information is used as context for AI-assisted response generation. This enables the system to provide responses related to the candidate's actual resume and target job requirements.",
+          },
+          {
+            step: 'Step 05 – Intelligent Chatbot Interaction',
+            title: 'Intelligent Chatbot Interaction',
+            description: 'Candidates can ask questions such as:',
+            highlights: [
+              'What skills are missing from my resume?',
+              'How well does my resume align with this Job Description?',
+              'What changes should I make to my resume?',
+              'Which technical skills should I improve?',
+              'What should I prepare before applying for this role?',
+            ],
+            note: 'The chatbot provides context-aware guidance.',
+          },
+          {
+            step: 'Step 06 – Resume Improvement Recommendations',
+            title: 'Resume Improvement Recommendations',
+            description:
+              'The system suggests relevant resume content improvements based on the target Job Description. It helps candidates understand how to present their existing skills and experience more effectively without fabricating experience or qualifications.',
+          },
+          {
+            step: 'Step 07 – Personalized Learning Roadmap',
+            title: 'Personalized Learning Roadmap',
+            description: 'Based on identified skill gaps, the system provides:',
+            highlights: [
+              'Recommended learning topics.',
+              'Topic-wise preparation steps.',
+              'Priority areas.',
+              'Estimated number of days required for each topic.',
+              'A structured preparation roadmap.',
+            ],
+            note: 'The preparation timeline is presented as an estimate, not a guaranteed completion time.',
+          },
+        ],
+        expectedBenefitsTitle: 'Expected Benefits',
+        expectedBenefits: [
+          'Better understanding of recruiter requirements.',
+          'Improved resume-to-job alignment.',
+          'Clearer identification of skill gaps.',
+          'Personalized resume improvement suggestions.',
+          'Context-aware conversational career guidance.',
+          'Structured learning and preparation plans.',
+        ],
+        chatbotPreview: {
+          title: 'Intelligent Career Assistant',
+          description:
+            'An AI-powered conversational assistant that helps candidates understand job requirements, improve resume content, identify skill gaps, and build personalized preparation roadmaps using resume and Job Description context.',
+          disclaimer:
+            'Illustrative Example — Static UI preview demonstrating the interaction concept (not connected to a live AI model).',
+          examples: [
+            {
+              userMessage: 'What skills am I missing for this job?',
+              assistantIntro:
+                'Based on the provided resume and Job Description, here are some areas you may need to strengthen.',
+              assistantPoints: [
+                'Required Skill A – Not found in the resume.',
+                'Required Skill B – Needs more project evidence.',
+                'Required Skill C – Consider adding relevant experience if applicable.',
+              ],
+            },
+            {
+              userMessage: 'Create a 15-day preparation roadmap for this role.',
+              assistantIntro:
+                'Here is an illustrative preparation plan based on the identified skill gaps.',
+              assistantPoints: [
+                'Days 1–3: Topic 1',
+                'Days 4–6: Topic 2',
+                'Days 7–10: Topic 3',
+                'Days 11–13: Topic 4',
+                'Days 14–15: Revision and practice.',
+              ],
+            },
+          ],
+        },
+        architectureHeading: 'RAG-Based Resume Analysis and Intelligent Chatbot Architecture',
+        architectureNodes: [
+          {
+            type: 'split',
+            layerLabel: 'INPUT LAYER',
+            title: 'Candidate',
+            accent: 'cyan',
+            branches: [
+              { label: 'Resume Upload', accent: 'cyan' },
+              { label: 'Job Description Input', accent: 'blue' },
+            ],
+          },
+          {
+            type: 'split',
+            layerLabel: 'DOCUMENT PROCESSING LAYER',
+            accent: 'blue',
+            branches: [
+              {
+                label: 'Resume Parsing',
+                accent: 'cyan',
+                subItems: [
+                  'Skills Extraction',
+                  'Qualification Extraction',
+                  'Experience Extraction',
+                ],
+              },
+              {
+                label: 'Job Description Processing',
+                accent: 'blue',
+                subItems: [
+                  'Required Skills Extraction',
+                  'Qualification Identification',
+                  'Role Requirement Extraction',
+                ],
+              },
+            ],
+          },
+          {
+            type: 'single',
+            layerLabel: 'COMPARISON LAYER',
+            title: 'Resume and Job Requirement Matching',
+            accent: 'purple',
+            subItems: [
+              'Matching Skills',
+              'Missing Skills',
+              'Underrepresented Skills',
+            ],
+          },
+          {
+            type: 'chain',
+            layerLabel: 'RAG AND AI PROCESSING LAYER',
+            accent: 'blue',
+            steps: [
+              'Relevant Context Retrieval',
+              'RAG-Based Context Processing',
+              'AI Model / Fine-Tuning Experimentation',
+              'Context-Aware Response Generation',
+            ],
+          },
+          {
+            type: 'single',
+            layerLabel: 'APPLICATION LAYER',
+            title: 'Intelligent Chatbot',
+            accent: 'purple',
+            subItems: [
+              'Resume-Based Questions',
+              'Job Description Assistance',
+              'Skill Gap Explanations',
+              'Resume Improvement Suggestions',
+              'Learning Recommendations',
+              'Preparation Timeline',
+            ],
+          },
+          {
+            type: 'single',
+            layerLabel: 'OUTPUT LAYER',
+            title: 'Personalized Career Guidance',
+            accent: 'cyan',
+          },
+        ],
       },
       repoUrl: 'https://github.com/Pradhap25',
       sortOrder: 2,
